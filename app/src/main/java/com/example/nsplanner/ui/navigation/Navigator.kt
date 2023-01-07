@@ -129,7 +129,12 @@ fun Navigator(
                     })
                 }
                 composable(route = AppNavigator.ConfirmRoute.name){
-                    ConfirmScreen(poi = poi!!)
+                    ConfirmScreen(poi = poi!!, onConfirm = {
+                        navController.popBackStack(AppNavigator.Map.name, false)
+                    }, onMoreInfo = {
+                        poi = it
+                        navController.navigate(AppNavigator.StationInfo.name)
+                    })
                 }
                 composable(route = AppNavigator.StationInfo.name){
                     InfoScreen(poi = poi!!)

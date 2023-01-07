@@ -16,7 +16,9 @@ import com.example.nsplanner.domain.managers.RouteManager
 @Composable
 fun ConfirmScreen(
     modifier: Modifier = Modifier,
-    poi: Poi
+    poi: Poi,
+    onConfirm: () -> Unit,
+    onMoreInfo: (Poi) -> Unit
 ){
     Column(
         modifier = modifier
@@ -32,10 +34,13 @@ fun ConfirmScreen(
                 .padding(10.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ){
-            Button(onClick = { }, modifier = modifier.width(120.dp)) {
+            Button(onClick = { onMoreInfo(poi) }, modifier = modifier.width(120.dp)) {
                 Text(text = stringResource(id = R.string.more_info))
             }
-            Button(onClick = { RouteManager.vm.startRoute(poi) }, modifier = modifier.width(120.dp)) {
+            Button(onClick = {
+                RouteManager.vm.startRoute(poi)
+                onConfirm() }
+                , modifier = modifier.width(120.dp)) {
                 Text(text = stringResource(id = R.string.confirm))
             }
         }

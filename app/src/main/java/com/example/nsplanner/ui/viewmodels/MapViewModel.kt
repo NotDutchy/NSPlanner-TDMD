@@ -3,6 +3,7 @@ package com.example.nsplanner.ui.viewmodels
 import android.location.Location as GPSLocation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.nsplanner.domain.builders.NotificationBuilder
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.managers.LocationManager
@@ -36,6 +37,8 @@ class MapViewModel (
     val followLocation = _followLocation.asStateFlow()
     val pois = _pois.asStateFlow()
 
+    var arrived = false
+
     lateinit var onPoiClicked: (Poi) -> Unit
 
     private val locations = trackLocation().shareIn(
@@ -60,6 +63,7 @@ class MapViewModel (
     }
 
     fun startRoute(poi: Poi){
+        arrived = false
         _hasRoute.value = true
         _isTrackingRoute.value = true
         job = viewModelScope.launch{
@@ -67,8 +71,11 @@ class MapViewModel (
                 drawRoute(poi)
                 mapCenter.value = GeoPoint(locationProvider.lastKnownLocation)
                 if(LocationManager.calculateDistance(poi)* 1000 < 80){
+                    if(!arrived){
+                        arrived = true
+                        onPoiClicked(poi)
+                    }
                     stopRoute()
-                    onPoiClicked(poi)
                 }
                 delay(1000)
             }
