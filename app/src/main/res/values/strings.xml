@@ -4,4 +4,7 @@
     <string name="enable_route">Enable Route</string>
     <string name="confirm_route">Confirm Route</string>
     <string name="station_info">Station Info</string>
+
+    <string name="back_button">Back</string>
+    <string name="menu_button">Menu</string>
 </resources>

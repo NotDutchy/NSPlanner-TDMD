@@ -63,6 +63,18 @@ fun Navigator(
         val scope = rememberCoroutineScope()
         Scaffold(
             scaffoldState = scaffoldState,
+            topBar = {
+                     MenuBar(
+                         onNavigationIconClick = {
+                             scope.launch{
+                                 scaffoldState.drawerState.open()
+                             }
+                         },
+                         canNavigateBack = navController.previousBackStackEntry != null,
+                         navigateUp = {
+                             navController.navigateUp()
+                         })
+            },
             drawerGesturesEnabled = scaffoldState.drawerState.isOpen,
         ) { innerPadding ->
             NavHost(
