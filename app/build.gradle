@@ -93,6 +93,9 @@ dependencies {
 
     annotationProcessor "androidx.room:room-compiler:$room_version"
 
+    // For API calls
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+
     testImplementation 'junit:junit:4.13.2'
     testImplementation "androidx.arch.core:core-testing:$arch_testing_version"
     testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutines_version"

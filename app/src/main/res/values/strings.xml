@@ -4,6 +4,7 @@
     <string name="enable_route">Enable Route</string>
     <string name="confirm_route">Confirm Route</string>
     <string name="station_info">Station Info</string>
+    <string name="api_baseurl">https://gateway.apiportal.ns.nl/reisinformatie-api/api/v2/</string>
 
     <string name="back_button">Back</string>
     <string name="menu_button">Menu</string>

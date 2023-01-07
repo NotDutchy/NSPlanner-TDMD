@@ -1,4 +1,4 @@
-package com.example.nsplanner.datasources.model
+package com.example.nsplanner.domain.entities
 
 import java.util.*
 
