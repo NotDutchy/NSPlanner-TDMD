@@ -2,6 +2,7 @@ package com.example.nsplanner.ui.navigation
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Context
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
@@ -17,6 +18,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.nsplanner.R
+import com.example.nsplanner.domain.builders.NotificationBuilder
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.ui.components.DrawerBody
 import com.example.nsplanner.ui.components.DrawerHeader
@@ -42,8 +44,11 @@ enum class AppNavigator(@StringRes val title: Int){
 @Composable
 fun Navigator(
     modifier: Modifier = Modifier,
-    navController: NavHostController = rememberNavController()
+    navController: NavHostController = rememberNavController(),
+    context: Context,
 ){
+    val title = stringResource(id = R.string.near_dest)
+    val desc = stringResource(id = R.string.desc_near)
     val locationPermissionsState = rememberMultiplePermissionsState(
         listOf(
             Manifest.permission.ACCESS_COARSE_LOCATION,
@@ -109,6 +114,7 @@ fun Navigator(
                 composable(route = AppNavigator.Map.name){
                     MapScreen(onPoiClicked = {
                         poi = it
+                        NotificationBuilder.sendNotification(context, title, desc)
                         navController.navigate(AppNavigator.StationInfo.name)
                     })
                 }

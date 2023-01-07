@@ -24,4 +24,8 @@
 
     <string name="confirm">Confirm</string>
     <string name="more_info">More Info</string>
+
+    //Notifications
+    <string name="near_dest">You arrived!</string>
+    <string name="desc_near">You have made it to the train station</string>
 </resources>
