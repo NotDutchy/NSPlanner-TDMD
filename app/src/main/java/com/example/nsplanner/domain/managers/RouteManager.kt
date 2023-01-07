@@ -1,4 +1,4 @@
-package com.example.nsplanner.datasources.managers
+package com.example.nsplanner.domain.managers
 
 import org.osmdroid.bonuspack.routing.GraphHopperRoadManager
 import org.osmdroid.bonuspack.routing.Road

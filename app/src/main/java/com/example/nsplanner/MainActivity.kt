@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.preference.PreferenceManager
-import com.example.nsplanner.datasources.managers.StationManager
+import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.ui.navigation.Navigator
 import com.example.nsplanner.ui.theme.NsPlannerTheme
 import org.osmdroid.config.Configuration

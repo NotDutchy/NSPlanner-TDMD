@@ -1,4 +1,4 @@
-package com.example.nsplanner.datasources.managers
+package com.example.nsplanner.domain.managers
 
 import android.content.Context
 import android.util.Log

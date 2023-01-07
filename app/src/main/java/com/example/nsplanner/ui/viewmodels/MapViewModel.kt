@@ -4,7 +4,7 @@ import android.util.Log
 import android.location.Location as GPSLocation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.nsplanner.datasources.managers.StationManager
+import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import kotlinx.coroutines.CoroutineScope
