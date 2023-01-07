@@ -55,7 +55,15 @@ fun MapScreen(
                     start = 12.dp
                 )
         ) {
-
+            Button(
+                onClick =
+                {
+                    viewModel.startRoute()
+                },
+                modifier = Modifier.width(150.dp),
+            ){
+                Text("Test Route")
+            }
             if(routeActive){
                 Button(
                     onClick =

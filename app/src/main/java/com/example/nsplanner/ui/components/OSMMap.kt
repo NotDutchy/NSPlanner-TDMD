@@ -1,5 +1,6 @@
 package com.example.nsplanner.ui.components
 
+import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -9,6 +10,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.example.nsplanner.domain.entities.Poi
+import com.example.nsplanner.domain.managers.RouteManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.osmdroid.api.IGeoPoint
 import org.osmdroid.events.MapListener
 import org.osmdroid.events.ScrollEvent
@@ -69,7 +74,7 @@ fun OSMMap(
         ItemizedIconOverlay(context, mutableListOf<POIOverlayItem>(), listener)
     }
 
-    val routeOverlay = remember {
+    var routeOverlay = remember {
         Polyline()
     }
 
@@ -142,8 +147,15 @@ fun OSMMap(
 
     // Runs a side effect every time route has been changed (i.e. is a new list)
     LaunchedEffect(route) {
-        routeOverlay.setPoints(route.toMutableList())
-        mapView.invalidate() // Ensures the map is updated on screen
+        Log.d(" OSMMAP", " de OSM map ziet de verandering")
+        CoroutineScope(Dispatchers.IO).launch{
+            val success = RouteManager.drawRoute(route)
+            if(!success){
+                Log.d(" OSMMAP", "het tekenen van de map werkt niet")
+            }
+            mapView.overlays.add(RouteManager.currentRoute)
+            mapView.invalidate()
+        }// Ensures the map is updated on screen
     }
 }
 

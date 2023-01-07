@@ -1,5 +1,6 @@
 package com.example.nsplanner.ui.viewmodels
 
+import android.util.Log
 import android.location.Location as GPSLocation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -18,7 +19,7 @@ class MapViewModel (
     trackLocation: TrackLocationUsecase
 ): ViewModel() {
 
-    private val _isTrackingRoute = MutableStateFlow(false)
+    private var _isTrackingRoute = MutableStateFlow(false)
     private var _route = MutableStateFlow(listOf<GeoPoint>())
     private var _hasRoute = MutableStateFlow(false)
     private var _locationEnabled = MutableStateFlow(true)
@@ -30,7 +31,6 @@ class MapViewModel (
     val locationEnabled = _locationEnabled.asStateFlow()
     val followLocation = _followLocation.asStateFlow()
 
-    private var job: Job? = null
 
     private val locations = trackLocation().shareIn(
         scope = viewModelScope,
@@ -50,11 +50,17 @@ class MapViewModel (
 
     }
 
+    fun startRoute(){
+        val selectedRoute = arrayListOf<GeoPoint>()
+        selectedRoute.add(GeoPoint(locationProvider.lastKnownLocation.latitude, locationProvider.lastKnownLocation.longitude))
+        selectedRoute.add(GeoPoint(37.4073059, -122.0782745))
+        _route.value = selectedRoute
+        Log.d(" VIEWMODEL", "De viewmodel voegt iets toe aan de lijst")
+        _isTrackingRoute.value = true
+    }
+
     fun stopTrackRoute() {
-        if (job?.isActive == true) {
-            _isTrackingRoute.value = false
-            job?.cancel()
-        }
+        _isTrackingRoute.value = false
     }
 
     internal class LocationProvider(
