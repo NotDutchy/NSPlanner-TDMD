@@ -26,7 +26,7 @@ fun DrawerHeader() {
         elevation = 10.dp, modifier = Modifier
             .background(Color.Blue)
             .fillMaxWidth(), backgroundColor = colorResource(
-            id = R.color.black
+            id = R.color.dark_blue
         )
 
     ) {

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stationsloop</string>
+    <string name="station_choice">Kies Station</string>
+    <string name="confirm_route">Bevestig Route</string>
+    <string name="station_info">Stationsinfo</string>
+
+    //Top Bar
+    <string name="back_button">Terug</string>
+    <string name="menu_button">Menu</string>
+
+    //Drawer
+    <string name="go_to_station">Ga Naar Station</string>
+    <string name="all_stations">Alle Stations</string>
+    <string name="desc_go_to">Laat drie dichtbijzijnde stations zien</string>
+    <string name="desc_all_stations">Laat een lijst met stations zien</string>
+
+    <string name="distance">Afstand</string>
+    <string name="time">Tijd</string>
+
+    <string name="closest">Deze stations zijn het dichst bij uw locatie</string>
+
+    <string name="ask_travel">Wilt u lopen naar</string>
+
+    <string name="confirm">Bevestig</string>
+    <string name="more_info">Meer Info</string>
+
+    //Notifications
+    <string name="near_dest">Gearriveerd!</string>
+    <string name="desc_near">U heeft uw bestemming bereikt</string>
+</resources>

@@ -31,7 +31,7 @@ fun MenuBar(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ){
-                Text("NS Planner")
+                Text(stringResource(id = R.string.app_name))
             }
         },
         modifier = modifier,

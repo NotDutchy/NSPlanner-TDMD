@@ -2,6 +2,10 @@
 <resources>
 
     <style name="Theme.NsPlanner" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">@color/purple_700</item>
+        <item name="android:statusBarColor">@color/teal</item>
+        <item name="colorPrimary">@color/cyan</item>
+        <item name="colorPrimaryDark">@color/teal</item>
+        <item name="colorAccent">@color/teal200</item>
+        <item name="background">@color/white</item>
     </style>
 </resources>
