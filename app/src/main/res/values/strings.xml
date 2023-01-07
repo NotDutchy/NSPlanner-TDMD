@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">NsPlanner</string>
+    <string name="station_choice">Choose Station</string>
+    <string name="enable_route">Enable Route</string>
+    <string name="confirm_route">Confirm Route</string>
+    <string name="station_info">Station Info</string>
 </resources>
