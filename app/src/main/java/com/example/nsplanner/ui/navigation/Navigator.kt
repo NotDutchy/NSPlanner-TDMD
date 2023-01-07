@@ -25,6 +25,7 @@ import com.example.nsplanner.ui.components.DrawerHeader
 import com.example.nsplanner.ui.components.MenuBar
 import com.example.nsplanner.ui.components.MenuItem
 import com.example.nsplanner.ui.screens.MapScreen
+import com.example.nsplanner.ui.screens.SelectionScreen
 import com.example.nsplanner.ui.screens.StationsScreen
 import com.example.nsplanner.ui.theme.NavigationDrawerComposeTheme
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -97,6 +98,7 @@ fun Navigator(
 
                     when(it.id){
                         "stations" -> navController.navigate(AppNavigator.AllStation.name)
+                        "go" -> navController.navigate(AppNavigator.StationChoice.name)
                     }
                     scope.launch { scaffoldState.drawerState.close() }
                 })
@@ -112,6 +114,9 @@ fun Navigator(
                 }
                 composable(route = AppNavigator.AllStation.name){
                     StationsScreen(onStationSelected = {})
+                }
+                composable(route = AppNavigator.StationChoice.name){
+                    SelectionScreen(onStationSelected = {})
                 }
             }
         }

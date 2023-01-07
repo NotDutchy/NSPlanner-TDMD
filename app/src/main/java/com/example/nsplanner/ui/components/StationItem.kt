@@ -21,6 +21,7 @@ import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.managers.LocationManager
 import com.example.nsplanner.domain.managers.RouteManager
 import java.math.RoundingMode
+import kotlin.math.roundToInt
 
 @Composable
 fun StationItem(
@@ -56,7 +57,7 @@ fun StationItem(
                         .fillMaxWidth(),
                     horizontalArrangement = Arrangement.Start
                 ) {
-                    val distance = LocationManager.calculateDistance(poi) + 1
+                    val distance = (LocationManager.calculateDistance(poi) + 1).roundToInt()
                     Text("${stringResource(R.string.distance)}: ~ $distance km")
                 }
             }

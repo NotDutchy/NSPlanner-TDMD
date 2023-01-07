@@ -16,5 +16,7 @@
     <string name="desc_go_to">Will show you three nearby stations</string>
     <string name="desc_all_stations">Will show you a list of stations</string>
 
-    <string name="distance">Distance</string>>
+    <string name="distance">Distance</string>
+
+    <string name="closest">These stations are the closest to your current location</string>
 </resources>
