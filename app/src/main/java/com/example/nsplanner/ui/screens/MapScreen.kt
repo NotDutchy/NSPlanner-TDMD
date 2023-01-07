@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nsplanner.R
 import com.example.nsplanner.di.MapViewModelFactory
+import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.managers.RouteManager
 import com.example.nsplanner.ui.components.OSMMap
 import com.example.nsplanner.ui.viewmodels.MapViewModel
@@ -27,6 +28,7 @@ fun MapScreen(
         factory = MapViewModelFactory(LocalContext.current)
     ),
     modifier: Modifier = Modifier,
+    onPoiClicked: (Poi) -> Unit
 ){
     val locationProvider = remember { viewModel.locationProvider }
 
@@ -37,6 +39,8 @@ fun MapScreen(
     val isFollowLocationEnabled by viewModel.followLocation.collectAsState()
     val pois by viewModel.pois.collectAsState()
 
+    viewModel.onPoiClicked = onPoiClicked
+
     Surface(
         modifier = modifier.fillMaxSize()
     ) {
@@ -44,7 +48,7 @@ fun MapScreen(
             initialMapCenter = viewModel.initialMapCenter,
             locationProvider = locationProvider,
             onMapCenterChanged = { center -> viewModel.mapCenter.value = center},
-            onPOIClicked = { poi -> viewModel.onPoiClicked(poi)},
+            onPOIClicked = { poi ->  onPoiClicked(poi)},
 
             isMyLocationEnabled = isMyLocationEnabled,
             isFollowLocationEnabled = isFollowLocationEnabled,

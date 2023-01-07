@@ -36,6 +36,8 @@ class MapViewModel (
     val followLocation = _followLocation.asStateFlow()
     val pois = _pois.asStateFlow()
 
+    lateinit var onPoiClicked: (Poi) -> Unit
+
     private val locations = trackLocation().shareIn(
         scope = viewModelScope,
         replay = 1,
@@ -57,10 +59,6 @@ class MapViewModel (
         RouteManager.vm = this
     }
 
-    fun onPoiClicked(poi: Poi){
-
-    }
-
     fun startRoute(poi: Poi){
         _hasRoute.value = true
         _isTrackingRoute.value = true
@@ -68,6 +66,10 @@ class MapViewModel (
             while (true){
                 drawRoute(poi)
                 mapCenter.value = GeoPoint(locationProvider.lastKnownLocation)
+                if(LocationManager.calculateDistance(poi)* 1000 < 80){
+                    stopRoute()
+                    onPoiClicked(poi)
+                }
                 delay(1000)
             }
         }

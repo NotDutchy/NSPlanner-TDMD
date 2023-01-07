@@ -2,6 +2,7 @@ package com.example.nsplanner.ui.navigation
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -21,10 +22,7 @@ import com.example.nsplanner.ui.components.DrawerBody
 import com.example.nsplanner.ui.components.DrawerHeader
 import com.example.nsplanner.ui.components.MenuBar
 import com.example.nsplanner.ui.components.MenuItem
-import com.example.nsplanner.ui.screens.ConfirmScreen
-import com.example.nsplanner.ui.screens.MapScreen
-import com.example.nsplanner.ui.screens.SelectionScreen
-import com.example.nsplanner.ui.screens.StationsScreen
+import com.example.nsplanner.ui.screens.*
 import com.example.nsplanner.ui.theme.NavigationDrawerComposeTheme
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
@@ -109,7 +107,10 @@ fun Navigator(
                 startDestination = AppNavigator.Map.name
             ){
                 composable(route = AppNavigator.Map.name){
-                    MapScreen()
+                    MapScreen(onPoiClicked = {
+                        poi = it
+                        navController.navigate(AppNavigator.StationInfo.name)
+                    })
                 }
                 composable(route = AppNavigator.AllStation.name){
                     StationsScreen { poi = it
@@ -123,6 +124,9 @@ fun Navigator(
                 }
                 composable(route = AppNavigator.ConfirmRoute.name){
                     ConfirmScreen(poi = poi!!)
+                }
+                composable(route = AppNavigator.StationInfo.name){
+                    InfoScreen(poi = poi!!)
                 }
             }
         }

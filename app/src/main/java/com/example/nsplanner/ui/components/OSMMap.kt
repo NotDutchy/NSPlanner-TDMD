@@ -157,7 +157,7 @@ fun OSMMap(
         CoroutineScope(Dispatchers.IO).launch{
             val success = RouteManager.drawRoute(route)
             if(!success){
-
+                return@launch
             }
             mapView.overlays.clear()
             mapView.overlays.add(poiOverlay)
