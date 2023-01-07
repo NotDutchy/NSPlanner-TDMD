@@ -5,6 +5,6 @@ import java.util.*
 data class Departure(
     val direction: String,
     val track: String,
-    val departureTime: Date,
+    val departureTime: String,
     val cancelled: Boolean
 )

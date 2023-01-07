@@ -1,4 +1,16 @@
 package com.example.nsplanner.datasources
 
-class DepartureInfoDataSourceImpl {
+import com.example.nsplanner.datasources.mapper.ToDepartureList
+import com.example.nsplanner.datasources.network.DepartureInfoApiService
+import com.example.nsplanner.domain.entities.Departure
+
+class DepartureInfoDataSourceImpl(
+    private val departureInfoApiService: DepartureInfoApiService,
+): DepartureInfoDataSource {
+
+    override suspend fun getDepartureInfoForStation(stationCode: String): List<Departure> {
+        val response = departureInfoApiService.getSpecificStationDepartures(stationCode)
+        return response.body()?.ToDepartureList() ?: throw Exception()
+    }
+
 }
