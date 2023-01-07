@@ -33,6 +33,7 @@ fun MapScreen(
     val routeActive by viewModel.hasRoute.collectAsState()
     val isMyLocationEnabled by viewModel.locationEnabled.collectAsState()
     val isFollowLocationEnabled by viewModel.followLocation.collectAsState()
+    val pois by viewModel.pois.collectAsState()
 
     Surface(
         modifier = modifier.fillMaxSize()
@@ -45,7 +46,8 @@ fun MapScreen(
 
             isMyLocationEnabled = isMyLocationEnabled,
             isFollowLocationEnabled = isFollowLocationEnabled,
-            route = route
+            route = route,
+            pois = pois
         )
         Column(
             modifier = Modifier
@@ -68,7 +70,7 @@ fun MapScreen(
                 Button(
                     onClick =
                     {
-
+                        viewModel.stopRoute()
                     },
                     modifier = Modifier.width(150.dp),
                 ) {

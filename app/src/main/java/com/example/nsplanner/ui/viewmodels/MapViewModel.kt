@@ -4,6 +4,7 @@ import android.util.Log
 import android.location.Location as GPSLocation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.nsplanner.datasources.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import kotlinx.coroutines.CoroutineScope
@@ -24,13 +25,14 @@ class MapViewModel (
     private var _hasRoute = MutableStateFlow(false)
     private var _locationEnabled = MutableStateFlow(true)
     private var _followLocation = MutableStateFlow(true)
+    private var _pois = MutableStateFlow(listOf<Poi>())
 
     val isTrackingRoute = _isTrackingRoute.asStateFlow()
     val route = _route.asStateFlow()
     val hasRoute = _hasRoute.asStateFlow()
     val locationEnabled = _locationEnabled.asStateFlow()
     val followLocation = _followLocation.asStateFlow()
-
+    val pois = _pois.asStateFlow()
 
     private val locations = trackLocation().shareIn(
         scope = viewModelScope,
@@ -46,6 +48,10 @@ class MapViewModel (
     val initialMapCenter: IGeoPoint = GeoPoint(52.087927, 5.113630)
     val mapCenter = MutableStateFlow(initialMapCenter)
 
+    init{
+        _pois.value = StationManager.stations
+    }
+
     fun onPoiClicked(poi: Poi){
 
     }
@@ -55,12 +61,13 @@ class MapViewModel (
         selectedRoute.add(GeoPoint(locationProvider.lastKnownLocation.latitude, locationProvider.lastKnownLocation.longitude))
         selectedRoute.add(GeoPoint(37.4073059, -122.0782745))
         _route.value = selectedRoute
-        Log.d(" VIEWMODEL", "De viewmodel voegt iets toe aan de lijst")
         _isTrackingRoute.value = true
+        _hasRoute.value = true
     }
 
-    fun stopTrackRoute() {
-        _isTrackingRoute.value = false
+    fun stopRoute(){
+        _hasRoute.value = false
+        _route.value = listOf()
     }
 
     internal class LocationProvider(

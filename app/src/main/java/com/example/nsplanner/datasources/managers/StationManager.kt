@@ -1,0 +1,35 @@
+package com.example.nsplanner.datasources.managers
+
+import android.content.Context
+import android.util.Log
+import com.example.nsplanner.domain.entities.Location
+import com.example.nsplanner.domain.entities.Poi
+import org.json.JSONObject
+
+object StationManager {
+
+    val stations = arrayListOf<Poi>()
+    val names = arrayListOf<String>()
+
+    fun init(json: String){
+        val obj = JSONObject(json)
+        val routes = obj.getJSONArray("stations")
+        (0 until routes.length()).forEach{
+            val route = routes.getJSONObject(it)
+            if(route.getString("Land") == "Netherlands"){
+                val name = route.getString("Station")
+                if(!names.contains(name)){
+                    val location = Location(route.getDouble("Lat"), route.getDouble("Lon"))
+                    val poi = Poi(
+                        id = route.getString("Code"),
+                        name = name,
+                        location = location
+                    )
+                    stations.add(poi)
+                    names.add(name)
+                }
+            }
+        }
+        stations.sortBy { it.name }
+    }
+}

@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.preference.PreferenceManager
+import com.example.nsplanner.datasources.managers.StationManager
 import com.example.nsplanner.ui.navigation.Navigator
 import com.example.nsplanner.ui.theme.NsPlannerTheme
 import org.osmdroid.config.Configuration
@@ -19,6 +20,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Configuration.getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this))
+
+        val json = application.assets.open("stations.json").bufferedReader().use { it.readText() }
+        StationManager.init(json)
+
         setContent {
             NsPlannerTheme {
                 Navigator()

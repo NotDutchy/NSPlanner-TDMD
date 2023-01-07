@@ -10,7 +10,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.example.nsplanner.domain.entities.Poi
-import com.example.nsplanner.domain.managers.RouteManager
+import com.example.nsplanner.datasources.managers.RouteManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -147,11 +147,18 @@ fun OSMMap(
 
     // Runs a side effect every time route has been changed (i.e. is a new list)
     LaunchedEffect(route) {
-        Log.d(" OSMMAP", " de OSM map ziet de verandering")
+        if(route.isEmpty()){
+            mapView.overlays.clear()
+            mapView.overlays.add(poiOverlay)
+            mapView.overlays.add(locationOverlay)
+            mapView.invalidate()
+            return@LaunchedEffect
+        }
+
         CoroutineScope(Dispatchers.IO).launch{
             val success = RouteManager.drawRoute(route)
             if(!success){
-                Log.d(" OSMMAP", "het tekenen van de map werkt niet")
+
             }
             mapView.overlays.add(RouteManager.currentRoute)
             mapView.invalidate()
