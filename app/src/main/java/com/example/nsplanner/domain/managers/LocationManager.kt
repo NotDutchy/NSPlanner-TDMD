@@ -1,0 +1,29 @@
+package com.example.nsplanner.domain.managers
+
+import com.example.nsplanner.domain.entities.Poi
+import java.math.RoundingMode
+import java.text.DecimalFormat
+import kotlin.math.*
+import android.location.Location as GPSLocation
+
+object LocationManager {
+    private const val _d2r = Math.PI / 180
+    lateinit var lastLocation: GPSLocation
+
+    fun calculateDistance(
+        poi: Poi
+    ): Int{
+        val latPoi = poi.location.latitude
+        val longPoi = poi.location.longitude
+
+        val latUser = lastLocation.latitude
+        val longUser = lastLocation.longitude
+
+        val dlong = (longPoi - longUser) * _d2r
+        val dlat = (latPoi - latUser) * _d2r
+
+        val a = sin(dlat / 2.0).pow(2.0) + cos(longUser*_d2r) * cos(longPoi*_d2r) * sin(dlong / 2.0).pow(2.0)
+        val b = 2 * atan2(sqrt(a), sqrt(1-a))
+        return (6367 * b).roundToInt()
+    }
+}

@@ -1,10 +1,20 @@
 <resources>
+    //Navigator
     <string name="app_name">NsPlanner</string>
     <string name="station_choice">Choose Station</string>
     <string name="enable_route">Enable Route</string>
     <string name="confirm_route">Confirm Route</string>
     <string name="station_info">Station Info</string>
 
+    //Top Bar
     <string name="back_button">Back</string>
     <string name="menu_button">Menu</string>
+
+    //Drawer
+    <string name="go_to_station">Go To Station</string>
+    <string name="all_stations">All Stations</string>
+    <string name="desc_go_to">Will show you three nearby stations</string>
+    <string name="desc_all_stations">Will show you a list of stations</string>
+
+    <string name="distance">Distance</string>>
 </resources>

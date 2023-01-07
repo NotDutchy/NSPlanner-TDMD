@@ -1,11 +1,11 @@
 package com.example.nsplanner.ui.viewmodels
 
-import android.util.Log
 import android.location.Location as GPSLocation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
+import com.example.nsplanner.domain.managers.LocationManager
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -17,7 +17,7 @@ import org.osmdroid.views.overlay.mylocation.IMyLocationConsumer
 import org.osmdroid.views.overlay.mylocation.IMyLocationProvider
 
 class MapViewModel (
-    trackLocation: TrackLocationUsecase
+    trackLocation: TrackLocationUsecase,
 ): ViewModel() {
 
     private var _isTrackingRoute = MutableStateFlow(false)
@@ -57,6 +57,9 @@ class MapViewModel (
     }
 
     fun startRoute(){
+        if(_hasRoute.value){
+            stopRoute()
+        }
         val selectedRoute = arrayListOf<GeoPoint>()
         selectedRoute.add(GeoPoint(locationProvider.lastKnownLocation.latitude, locationProvider.lastKnownLocation.longitude))
         selectedRoute.add(GeoPoint(37.4073059, -122.0782745))
@@ -85,7 +88,10 @@ class MapViewModel (
                     .onEach {
                         myLocationConsumer?.onLocationChanged(it, this@LocationProvider)
                     }
-                    .collect { location -> lastKnownLocation = location }
+                    .collect { location ->
+                        lastKnownLocation = location
+                        LocationManager.lastLocation = location
+                    }
             }
             return true
         }

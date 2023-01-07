@@ -1,18 +1,17 @@
 package com.example.nsplanner.ui.navigation
 
+import android.location.Location as GPSLocation
 import android.Manifest
 import android.annotation.SuppressLint
-import android.util.Log
+import android.content.Context
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -20,19 +19,23 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.nsplanner.R
+import com.example.nsplanner.domain.entities.Location
+import com.example.nsplanner.ui.components.DrawerBody
+import com.example.nsplanner.ui.components.DrawerHeader
+import com.example.nsplanner.ui.components.MenuBar
+import com.example.nsplanner.ui.components.MenuItem
 import com.example.nsplanner.ui.screens.MapScreen
+import com.example.nsplanner.ui.screens.StationsScreen
 import com.example.nsplanner.ui.theme.NavigationDrawerComposeTheme
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
-import compose.icons.EvaIcons
-import compose.icons.evaicons.Outline
-import compose.icons.evaicons.outline.QuestionMarkCircle
 import kotlinx.coroutines.*
 
 
 enum class AppNavigator(@StringRes val title: Int){
     Map(title = R.string.app_name),
     StationChoice(title = R.string.station_choice),
+    AllStation(title = R.string.all_stations),
     StartRoute(title = R.string.enable_route),
     ConfirmRoute(title = R.string.confirm_route),
     StationInfo(title = R.string.station_info)
@@ -57,7 +60,6 @@ fun Navigator(
     val currentScreen = AppNavigator.valueOf(
         backStackEntry?.destination?.route?: AppNavigator.Map.name
     )
-
     NavigationDrawerComposeTheme{
         val scaffoldState = rememberScaffoldState()
         val scope = rememberCoroutineScope()
@@ -76,6 +78,29 @@ fun Navigator(
                          })
             },
             drawerGesturesEnabled = scaffoldState.drawerState.isOpen,
+            drawerContent = {
+                DrawerHeader()
+                DrawerBody(items = listOf(
+                    MenuItem(
+                        id = "go",
+                        title = stringResource(id = R.string.go_to_station),
+                        contentDescription = stringResource(id = R.string.desc_go_to),
+                        vectorIcon = Icons.Default.Place
+                    ),
+                    MenuItem(
+                        id = "stations",
+                        title = stringResource(id = R.string.all_stations),
+                        contentDescription = stringResource(id = R.string.desc_all_stations),
+                        vectorIcon = Icons.Default.DateRange
+                    ),
+                ), onItemClick = {
+
+                    when(it.id){
+                        "stations" -> navController.navigate(AppNavigator.AllStation.name)
+                    }
+                    scope.launch { scaffoldState.drawerState.close() }
+                })
+            },
         ) { innerPadding ->
             NavHost(
                 navController = navController,
@@ -84,6 +109,9 @@ fun Navigator(
             ){
                 composable(route = AppNavigator.Map.name){
                     MapScreen()
+                }
+                composable(route = AppNavigator.AllStation.name){
+                    StationsScreen(onStationSelected = {})
                 }
             }
         }

@@ -24,7 +24,7 @@ fun MapScreen(
     viewModel: MapViewModel = viewModel(
         factory = MapViewModelFactory(LocalContext.current)
     ),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ){
     val locationProvider = remember { viewModel.locationProvider }
 

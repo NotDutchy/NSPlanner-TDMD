@@ -1,4 +1,4 @@
-package com.example.nsplanner.ui.navigation
+package com.example.nsplanner.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
