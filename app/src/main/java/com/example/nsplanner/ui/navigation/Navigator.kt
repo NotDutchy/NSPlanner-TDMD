@@ -1,9 +1,7 @@
 package com.example.nsplanner.ui.navigation
 
-import android.location.Location as GPSLocation
 import android.Manifest
 import android.annotation.SuppressLint
-import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -11,7 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -19,11 +16,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.nsplanner.R
-import com.example.nsplanner.domain.entities.Location
+import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.ui.components.DrawerBody
 import com.example.nsplanner.ui.components.DrawerHeader
 import com.example.nsplanner.ui.components.MenuBar
 import com.example.nsplanner.ui.components.MenuItem
+import com.example.nsplanner.ui.screens.ConfirmScreen
 import com.example.nsplanner.ui.screens.MapScreen
 import com.example.nsplanner.ui.screens.SelectionScreen
 import com.example.nsplanner.ui.screens.StationsScreen
@@ -37,7 +35,6 @@ enum class AppNavigator(@StringRes val title: Int){
     Map(title = R.string.app_name),
     StationChoice(title = R.string.station_choice),
     AllStation(title = R.string.all_stations),
-    StartRoute(title = R.string.enable_route),
     ConfirmRoute(title = R.string.confirm_route),
     StationInfo(title = R.string.station_info)
 }
@@ -55,6 +52,8 @@ fun Navigator(
             Manifest.permission.ACCESS_FINE_LOCATION,
         )
     )
+
+    var poi by remember { mutableStateOf<Poi?>(null) }
 
     val backStackEntry by navController.currentBackStackEntryAsState()
 
@@ -113,10 +112,17 @@ fun Navigator(
                     MapScreen()
                 }
                 composable(route = AppNavigator.AllStation.name){
-                    StationsScreen(onStationSelected = {})
+                    StationsScreen { poi = it
+                        navController.navigate(AppNavigator.ConfirmRoute.name)}
                 }
                 composable(route = AppNavigator.StationChoice.name){
-                    SelectionScreen(onStationSelected = {})
+                    SelectionScreen(onStationSelected = {
+                        poi = it
+                        navController.navigate(AppNavigator.ConfirmRoute.name)
+                    })
+                }
+                composable(route = AppNavigator.ConfirmRoute.name){
+                    ConfirmScreen(poi = poi!!)
                 }
             }
         }

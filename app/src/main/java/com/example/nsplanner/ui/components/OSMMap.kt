@@ -151,7 +151,6 @@ fun OSMMap(
             mapView.overlays.clear()
             mapView.overlays.add(poiOverlay)
             mapView.overlays.add(locationOverlay)
-            mapView.invalidate()
             return@LaunchedEffect
         }
 
@@ -160,6 +159,9 @@ fun OSMMap(
             if(!success){
 
             }
+            mapView.overlays.clear()
+            mapView.overlays.add(poiOverlay)
+            mapView.overlays.add(locationOverlay)
             mapView.overlays.add(RouteManager.currentRoute)
             mapView.invalidate()
         }// Ensures the map is updated on screen

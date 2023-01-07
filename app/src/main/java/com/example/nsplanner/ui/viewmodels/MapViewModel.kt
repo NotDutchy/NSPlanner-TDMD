@@ -6,9 +6,11 @@ import androidx.lifecycle.viewModelScope
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.managers.LocationManager
+import com.example.nsplanner.domain.managers.RouteManager
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import org.osmdroid.api.IGeoPoint
@@ -48,29 +50,40 @@ class MapViewModel (
     val initialMapCenter: IGeoPoint = GeoPoint(52.087927, 5.113630)
     val mapCenter = MutableStateFlow(initialMapCenter)
 
+    var job: Job? = null
+
     init{
         _pois.value = StationManager.stations
+        RouteManager.vm = this
     }
 
     fun onPoiClicked(poi: Poi){
 
     }
 
-    fun startRoute(){
-        if(_hasRoute.value){
-            stopRoute()
-        }
-        val selectedRoute = arrayListOf<GeoPoint>()
-        selectedRoute.add(GeoPoint(locationProvider.lastKnownLocation.latitude, locationProvider.lastKnownLocation.longitude))
-        selectedRoute.add(GeoPoint(37.4073059, -122.0782745))
-        _route.value = selectedRoute
-        _isTrackingRoute.value = true
+    fun startRoute(poi: Poi){
         _hasRoute.value = true
+        _isTrackingRoute.value = true
+        job = viewModelScope.launch{
+            while (true){
+                drawRoute(poi)
+                mapCenter.value = GeoPoint(locationProvider.lastKnownLocation)
+                delay(1000)
+            }
+        }
     }
 
-    fun stopRoute(){
+    private fun drawRoute(poi: Poi){
+        val selectedRoute = arrayListOf<GeoPoint>()
+        selectedRoute.add(GeoPoint(locationProvider.lastKnownLocation.latitude, locationProvider.lastKnownLocation.longitude))
+        selectedRoute.add(GeoPoint(poi.location.latitude, poi.location.longitude))
+        _route.value = selectedRoute
+    }
+
+    private fun stopRoute(){
         _hasRoute.value = false
         _route.value = listOf()
+        job?.cancel()
     }
 
     internal class LocationProvider(

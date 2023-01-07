@@ -29,9 +29,9 @@ fun SelectionScreen(
         modifier = modifier
             .fillMaxSize()
             .fillMaxWidth()
-            .padding(top = 10.dp)
+            .padding(10.dp)
     ) {
-        Text(stringResource(id = R.string.closest), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(id = R.string.closest), fontSize = 18.sp, fontWeight = FontWeight.Bold)
         val stations = LocationManager.getClosestStations()
         LazyColumn(
             modifier = modifier
