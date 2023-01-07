@@ -1,7 +1,9 @@
 package com.example.nsplanner.datasources.mapper
 
 import com.example.nsplanner.datasources.model.DepartureResponseApiModel
+import com.example.nsplanner.datasources.model.RouteStationApiModel
 import com.example.nsplanner.domain.entities.Departure
+import com.example.nsplanner.domain.entities.RouteStation
 
 fun DepartureResponseApiModel.ToDepartureList(): List<Departure> {
     val list = mutableListOf<Departure>()
@@ -12,12 +14,30 @@ fun DepartureResponseApiModel.ToDepartureList(): List<Departure> {
         list.add(
             Departure(
                 direction = dept.direction,
+                name = dept.name,
                 track = dept.track,
                 departureTime = dept.date,
-                cancelled = dept.cancelled
+                cancelled = dept.cancelled,
+                routeStations = listToRouteStation(dept.routeStations),
+                trainCategory = dept.trainCategory,
+                departureStatus = dept.departureStatus
             )
         )
     }
-
     return list.toList()
+}
+
+fun listToRouteStation(stations: List<RouteStationApiModel>): List<RouteStation> {
+    val list = mutableListOf<RouteStation>()
+    stations.forEach {
+        list.add(it.toRouteStation())
+    }
+    return list.toList()
+}
+
+fun RouteStationApiModel.toRouteStation(): RouteStation {
+    return RouteStation(
+        name = this.name,
+        code = this.code
+    )
 }
