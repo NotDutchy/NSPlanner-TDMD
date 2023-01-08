@@ -1,7 +1,9 @@
 package com.example.nsplanner.domain.entities
 
+import kotlinx.parcelize.Parcelize
 import java.util.*
 
+@Parcelize
 data class Departure(
     val direction: String,
     val name: String,
