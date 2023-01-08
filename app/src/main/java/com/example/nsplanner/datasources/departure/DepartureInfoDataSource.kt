@@ -1,4 +1,4 @@
-package com.example.nsplanner.datasources
+package com.example.nsplanner.datasources.departure
 
 import com.example.nsplanner.domain.entities.Departure
 

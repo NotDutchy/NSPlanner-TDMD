@@ -1,8 +1,7 @@
 package com.example.nsplanner.datasources.repos
 
-import com.example.nsplanner.datasources.DepartureInfoDataSource
+import com.example.nsplanner.datasources.departure.DepartureInfoDataSource
 import com.example.nsplanner.domain.entities.Departure
-import com.example.nsplanner.domain.entities.RouteStation
 import com.example.nsplanner.domain.repositories.DepartureRepository
 
 class DepartureRepositoryImpl(

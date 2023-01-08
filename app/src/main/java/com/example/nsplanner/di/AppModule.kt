@@ -2,8 +2,8 @@ package com.example.nsplanner.di
 
 import android.content.Context
 import com.example.nsplanner.R
-import com.example.nsplanner.datasources.DepartureInfoDataSource
-import com.example.nsplanner.datasources.DepartureInfoDataSourceImpl
+import com.example.nsplanner.datasources.departure.DepartureInfoDataSource
+import com.example.nsplanner.datasources.location.DepartureInfoDataSourceImpl
 import com.example.nsplanner.datasources.location.LocationDataSource
 import com.example.nsplanner.datasources.network.DepartureInfoApiService
 import com.example.nsplanner.datasources.repos.DepartureRepositoryImpl
