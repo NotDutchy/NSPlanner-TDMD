@@ -1,5 +1,9 @@
-package com.example.nsplanner.domain.entities
+package nl.avans.nsplanner.entities
 
+import com.example.nsplanner.domain.entities.Departure
+import com.example.nsplanner.domain.entities.Location
+import com.example.nsplanner.domain.entities.Poi
+import com.example.nsplanner.domain.entities.RouteStation
 import org.junit.Test
 import junit.framework.Assert.assertEquals
 import okhttp3.Route
