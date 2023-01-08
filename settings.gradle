@@ -13,5 +13,5 @@ dependencyResolutionManagement {
         maven { url "https://jitpack.io" }
     }
 }
-rootProject.name = "Week3a"
+rootProject.name = "Stationsloop"
 include ':app'
