@@ -1,23 +1,18 @@
 package com.example.nsplanner.domain.usecases
 
 
-import android.location.Location
-import androidx.compose.runtime.collectAsState
-import androidx.lifecycle.asLiveData
+import android.location.Location as GPSLocation
 import com.example.nsplanner.domain.repositories.LocationRepository
-
-import com.example.nsplanner.domain.usecases.TrackLocationUsecase
-import io.kotest.assertions.any
-import io.kotest.inspectors.runTest
 import io.kotest.matchers.shouldBe
 import io.mockk.clearAllMocks
-import io.mockk.coEvery
 import io.mockk.core.ValueClassSupport.boxedValue
+import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -25,10 +20,8 @@ import org.junit.jupiter.api.BeforeEach
 
 
 class TrackLocationUseCaseTest {
-
     private val mockRepository: LocationRepository = mockk()
-    private val mockLocation: Location = mockk()
-
+    private val mockLocation: GPSLocation = mockk()
     private val useCase: TrackLocationUsecase = TrackLocationUsecase(mockRepository)
 
     @BeforeEach
@@ -36,14 +29,20 @@ class TrackLocationUseCaseTest {
         clearAllMocks()
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
-    fun testTrackLocation() {
-        coEvery {
-            mockRepository.trackCurrentGPSLocation().map { it.getOrNull() }.filterNotNull().boxedValue
-        }.returns(Result.success(mockLocation))
+    fun testTrackLocation() = runTest {
+        val locationResults = listOf(
+            Result.success(mockLocation),
+            Result.success(mockLocation),
+            Result.success(mockLocation)
+        ).asFlow()
+        every { mockRepository.trackCurrentGPSLocation() } returns locationResults
 
-        val result = runBlocking {useCase().boxedValue}
+        val useCase = TrackLocationUsecase(mockRepository)
+        val expected = locationResults.map { it.getOrNull() }.filterNotNull().toList()
+        val results = useCase().toList()
 
-        result shouldBe Result.success(mockLocation)
+        expected shouldBe results
     }
 }
