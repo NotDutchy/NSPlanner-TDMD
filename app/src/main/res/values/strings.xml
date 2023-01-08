@@ -1,3 +1,37 @@
 <resources>
-    <string name="app_name">NsPlanner</string>
+    //Navigator
+    <string name="app_name">Station Walk</string>
+    <string name="station_choice">Choose Station</string>
+    <string name="confirm_route">Confirm Route</string>
+    <string name="station_info">Station Info</string>
+    <string name="api_baseurl">https://gateway.apiportal.ns.nl/reisinformatie-api/api/v2/</string>
+
+    //Top Bar
+    <string name="back_button">Back</string>
+    <string name="menu_button">Menu</string>
+
+    //Drawer
+    <string name="go_to_station">Go To Station</string>
+    <string name="all_stations">All Stations</string>
+    <string name="desc_go_to">Will show you three nearby stations</string>
+    <string name="desc_all_stations">Will show you a list of stations</string>
+
+    <string name="distance">Distance</string>
+    <string name="time">Duration</string>
+
+    <string name="closest">These stations are the closest to your current location</string>
+
+    <string name="ask_travel">Do you want to walk to</string>
+
+    <string name="confirm">Confirm</string>
+    <string name="more_info">More Info</string>
+
+    //Notifications
+    <string name="near_dest">You arrived!</string>
+    <string name="desc_near">You have made it to the train station</string>
+
+    <string name="location_title">Location on background</string>
+    <string name="location_perms">Do you allow this app to use your location on the background?</string>
+    <string name="allow">Allow</string>
+    <string name="deny">Deny</string>
 </resources>
