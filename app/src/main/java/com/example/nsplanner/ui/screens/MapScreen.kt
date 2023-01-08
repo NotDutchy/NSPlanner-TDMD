@@ -1,8 +1,10 @@
 package com.example.nsplanner.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.Button
+import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -59,7 +61,7 @@ fun MapScreen(
             Column(
                 modifier = Modifier
                     .padding(top = 20.dp, start = 20.dp, end = 200.dp, bottom = 630.dp)
-                    .background(Color.White)
+                    .background(MaterialTheme.colors.background)
                     .padding(10.dp)
             ) {
                 Text(text = "${stringResource(R.string.distance)}: ${RouteManager.km} km")

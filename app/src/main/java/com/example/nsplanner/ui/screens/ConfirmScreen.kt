@@ -2,9 +2,11 @@ package com.example.nsplanner.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.Button
+import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -35,13 +37,13 @@ fun ConfirmScreen(
             horizontalArrangement = Arrangement.SpaceEvenly
         ){
             Button(onClick = { onMoreInfo(poi) }, modifier = modifier.width(120.dp)) {
-                Text(text = stringResource(id = R.string.more_info))
+                Text(text = stringResource(id = R.string.more_info), color = Color.White)
             }
             Button(onClick = {
                 RouteManager.vm.startRoute(poi)
                 onConfirm() }
                 , modifier = modifier.width(120.dp)) {
-                Text(text = stringResource(id = R.string.confirm))
+                Text(text = stringResource(id = R.string.confirm), color = Color.White)
             }
         }
     }

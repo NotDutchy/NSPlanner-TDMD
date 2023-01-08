@@ -15,7 +15,3 @@ data class Departure(
     val departureStatus: String
 )
 
-data class RouteStation(
-    val name: String,
-    val code: String
-)

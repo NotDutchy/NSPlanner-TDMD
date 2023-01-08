@@ -28,4 +28,9 @@
     //Notifications
     <string name="near_dest">Gearriveerd!</string>
     <string name="desc_near">U heeft uw bestemming bereikt</string>
+
+    <string name="location_title">Locatie op achtergrond</string>
+    <string name="location_perms">Staat u toe dat deze app uw locatie op de achtergrond gebruikt?</string>
+    <string name="allow">Toestaan</string>
+    <string name="deny">Afwijzen</string>
 </resources>

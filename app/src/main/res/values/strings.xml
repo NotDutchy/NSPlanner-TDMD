@@ -29,4 +29,9 @@
     //Notifications
     <string name="near_dest">You arrived!</string>
     <string name="desc_near">You have made it to the train station</string>
+
+    <string name="location_title">Location on background</string>
+    <string name="location_perms">Do you allow this app to use your location on the background?</string>
+    <string name="allow">Allow</string>
+    <string name="deny">Deny</string>
 </resources>
