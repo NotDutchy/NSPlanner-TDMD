@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.nsplanner.domain.builders.NotificationBuilder
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
+import com.example.nsplanner.domain.managers.LocationManager
+import com.example.nsplanner.domain.managers.RouteManager
 import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import dagger.hilt.android.lifecycle.HiltViewModel

@@ -6,9 +6,12 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.nsplanner.datasources.location.LocationDataSource
 import com.example.nsplanner.datasources.repos.FusedLocationRepo
 import com.example.nsplanner.domain.entities.Poi
+import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import com.example.nsplanner.ui.viewmodels.MapViewModel
+import javax.inject.Inject
 
+/*
 class MapViewModelFactory(
     private val context: Context,
 ): ViewModelProvider.Factory {
@@ -22,9 +25,9 @@ class MapViewModelFactory(
             return MapViewModel(
                 trackLocation = TrackLocationUsecase(
                     repo = locationRepository
-                )
+                ),
             ) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }
-}
+}*/

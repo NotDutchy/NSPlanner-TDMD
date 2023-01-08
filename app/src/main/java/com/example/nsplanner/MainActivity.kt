@@ -14,8 +14,10 @@ import androidx.preference.PreferenceManager
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.ui.navigation.Navigator
 import com.example.nsplanner.ui.theme.NsPlannerTheme
+import dagger.hilt.android.AndroidEntryPoint
 import org.osmdroid.config.Configuration
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

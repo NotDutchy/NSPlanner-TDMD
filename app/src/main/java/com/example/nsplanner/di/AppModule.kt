@@ -1,21 +1,38 @@
 package com.example.nsplanner.di
 
+import android.content.Context
+import com.example.nsplanner.R
 import com.example.nsplanner.datasources.DepartureInfoDataSource
 import com.example.nsplanner.datasources.DepartureInfoDataSourceImpl
+import com.example.nsplanner.datasources.location.LocationDataSource
 import com.example.nsplanner.datasources.network.DepartureInfoApiService
 import com.example.nsplanner.datasources.repos.DepartureRepositoryImpl
+import com.example.nsplanner.datasources.repos.FusedLocationRepo
+import com.example.nsplanner.datasources.repos.LocationRepo
 import com.example.nsplanner.domain.repositories.DepartureRepository
 import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
+import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule {
+
+    @Provides
+    @Singleton
+    fun provideRetrofit(@ApplicationContext context: Context): Retrofit =
+        Retrofit
+            .Builder()
+            .baseUrl(context.getString(R.string.api_baseurl))
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
 
     @Provides
     @Singleton
@@ -40,4 +57,25 @@ object AppModule {
     @Singleton
     fun provideGetAllDeparturesForStation(departureRepository: DepartureRepository): GetAllDeparturesForStationUsecase =
         GetAllDeparturesForStationUsecase(departureRepository)
+
+    @Provides
+    @Singleton
+    fun provideLocationDatasource(
+        @ApplicationContext context: Context
+    ): LocationDataSource =
+        LocationDataSource(context)
+
+    @Provides
+    @Singleton
+    fun provideLocationRepo(
+        dataSource: LocationDataSource
+    ): LocationRepo =
+        FusedLocationRepo(dataSource)
+
+    @Provides
+    @Singleton
+    fun provideTrackLocationUsecase(
+        repo: LocationRepo
+    ): TrackLocationUsecase =
+        TrackLocationUsecase(repo)
 }
