@@ -9,7 +9,7 @@ import org.json.JSONObject
 object StationManager {
 
     val stations = arrayListOf<Poi>()
-    val names = arrayListOf<String>()
+    private val names = arrayListOf<String>()
 
     fun init(json: String){
         val obj = JSONObject(json)

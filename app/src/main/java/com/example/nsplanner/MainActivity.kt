@@ -1,15 +1,16 @@
 package com.example.nsplanner
 
+
+import android.annotation.TargetApi
+import android.app.AlertDialog
+import android.content.pm.PackageManager
+import android.os.Build
+import android.Manifest as Man
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.ui.navigation.Navigator
@@ -19,6 +20,7 @@ import org.osmdroid.config.Configuration
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    @RequiresApi(Build.VERSION_CODES.Q)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Configuration.getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this))
@@ -26,10 +28,41 @@ class MainActivity : ComponentActivity() {
         val json = application.assets.open("stations.json").bufferedReader().use { it.readText() }
         StationManager.init(json)
 
+        setLocationPermissions()
+        setBackgroundPermissions()
+
         setContent {
             NsPlannerTheme {
                 Navigator(context = this)
             }
         }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.M)
+    private fun setLocationPermissions(){
+        if (checkSinglePermission(Man.permission.ACCESS_FINE_LOCATION) &&
+            checkSinglePermission(Man.permission.ACCESS_COARSE_LOCATION)) return
+        val permList = arrayOf(Man.permission.ACCESS_FINE_LOCATION, Man.permission.ACCESS_COARSE_LOCATION)
+        requestPermissions(permList, 1)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private fun setBackgroundPermissions(){
+        if(checkSinglePermission(Man.permission.ACCESS_BACKGROUND_LOCATION)) return
+        AlertDialog.Builder(this)
+            .setTitle(R.string.location_title)
+            .setMessage(R.string.location_perms)
+            .setPositiveButton(R.string.allow){ _,_ ->
+                requestPermissions(arrayOf(Man.permission.ACCESS_BACKGROUND_LOCATION), 1)
+            }
+            .setNegativeButton(R.string.deny){ dialog,_ ->
+                dialog.dismiss()
+            }
+            .create()
+            .show()
+    }
+
+    private fun checkSinglePermission(permission: String) : Boolean {
+        return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
     }
 }

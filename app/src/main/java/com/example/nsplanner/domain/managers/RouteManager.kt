@@ -34,10 +34,10 @@ object RouteManager {
         var minutes = road.mDuration / 60
         val hours = (minutes/60)
         minutes = (minutes % 60)
-        if(minutes < 10)
-            time = "${hours.toInt()}:0${minutes.toInt()}"
+        time = if(minutes < 10)
+            "${hours.toInt()}:0${minutes.toInt()}"
         else
-            time = "${hours.toInt()}:${minutes.toInt()}"
+            "${hours.toInt()}:${minutes.toInt()}"
         return true
     }
 }
