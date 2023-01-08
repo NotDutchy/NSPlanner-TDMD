@@ -1,9 +1,12 @@
 package com.example.nsplanner.datasources.mapper
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import com.example.nsplanner.datasources.model.DepartureResponseApiModel
 import com.example.nsplanner.datasources.model.RouteStationApiModel
 import com.example.nsplanner.domain.entities.Departure
 import com.example.nsplanner.domain.entities.RouteStation
+import java.time.LocalDateTime
 
 fun DepartureResponseApiModel.ToDepartureList(): List<Departure> {
     val list = mutableListOf<Departure>()
@@ -11,6 +14,7 @@ fun DepartureResponseApiModel.ToDepartureList(): List<Departure> {
     val departures = this.payload.departures
 
     departures.forEach { dept ->
+
         list.add(
             Departure(
                 direction = dept.direction,
@@ -23,6 +27,7 @@ fun DepartureResponseApiModel.ToDepartureList(): List<Departure> {
                 departureStatus = dept.departureStatus
             )
         )
+
     }
     return list.toList()
 }

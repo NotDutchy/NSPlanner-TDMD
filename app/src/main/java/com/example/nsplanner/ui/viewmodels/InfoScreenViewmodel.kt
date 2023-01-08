@@ -22,7 +22,6 @@ class InfoScreenViewmodel @Inject constructor(
     suspend fun getDeparturesForStation(station: String) {
         withContext(Dispatchers.IO) {
             val result = getAllDeparturesForStationUsecase(station)
-
             result.fold(
                 onSuccess = { departureList ->
                     _currentDepartureList = departureList
