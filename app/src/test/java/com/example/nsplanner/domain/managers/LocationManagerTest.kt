@@ -1,6 +1,7 @@
-package com.example.nsplanner.domain.entities
+package com.example.nsplanner.domain.managers
 
-import com.example.nsplanner.domain.managers.LocationManager
+import com.example.nsplanner.domain.entities.Location
+import com.example.nsplanner.domain.entities.Poi
 import org.junit.Test
 import junit.framework.Assert.assertEquals
 

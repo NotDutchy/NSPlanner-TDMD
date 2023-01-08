@@ -1,4 +1,4 @@
-package nl.avans.nsplanner.usecases
+package com.example.nsplanner.domain.usecases
 
 import com.example.nsplanner.domain.entities.Departure
 import com.example.nsplanner.domain.repositories.DepartureRepository

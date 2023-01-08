@@ -1,4 +1,4 @@
-package com.example.nsplanner.domain.entities
+package com.example.nsplanner.domain.managers
 
 import com.example.nsplanner.domain.managers.StationManager.init
 import org.junit.Assert.assertEquals

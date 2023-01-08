@@ -1,10 +1,10 @@
-package nl.avans.nsplanner.usecases
+package com.example.nsplanner.domain.usecases
 
 
 import android.location.Location
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.asLiveData
-import com.example.nsplanner.datasources.repos.LocationRepo
+import com.example.nsplanner.domain.repositories.LocationRepository
 
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import io.kotest.assertions.any
@@ -26,7 +26,7 @@ import org.junit.jupiter.api.BeforeEach
 
 class TrackLocationUseCaseTest {
 
-    private val mockRepository: LocationRepo = mockk()
+    private val mockRepository: LocationRepository = mockk()
     private val mockLocation: Location = mockk()
 
     private val useCase: TrackLocationUsecase = TrackLocationUsecase(mockRepository)
@@ -36,7 +36,6 @@ class TrackLocationUseCaseTest {
         clearAllMocks()
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun testTrackLocation() {
         coEvery {
