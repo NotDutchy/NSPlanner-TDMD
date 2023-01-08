@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             NsPlannerTheme {
-                Navigator()
+                Navigator(context = this)
             }
         }
     }

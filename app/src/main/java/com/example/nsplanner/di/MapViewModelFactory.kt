@@ -5,11 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.nsplanner.datasources.location.LocationDataSource
 import com.example.nsplanner.datasources.repos.FusedLocationRepo
+import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import com.example.nsplanner.ui.viewmodels.MapViewModel
 
 class MapViewModelFactory(
-    private val context: Context
+    private val context: Context,
 ): ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T{

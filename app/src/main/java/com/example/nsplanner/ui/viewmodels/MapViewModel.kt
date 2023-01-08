@@ -3,6 +3,7 @@ package com.example.nsplanner.ui.viewmodels
 import android.location.Location as GPSLocation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.nsplanner.domain.builders.NotificationBuilder
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
@@ -10,6 +11,7 @@ import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import org.osmdroid.api.IGeoPoint
@@ -38,6 +40,10 @@ class MapViewModel @Inject constructor (
     val followLocation = _followLocation.asStateFlow()
     val pois = _pois.asStateFlow()
 
+    var arrived = false
+
+    lateinit var onPoiClicked: (Poi) -> Unit
+
     private val locations = trackLocation().shareIn(
         scope = viewModelScope,
         replay = 1,
@@ -52,26 +58,44 @@ class MapViewModel @Inject constructor (
     val initialMapCenter: IGeoPoint = GeoPoint(52.087927, 5.113630)
     val mapCenter = MutableStateFlow(initialMapCenter)
 
+    var job: Job? = null
+
     init{
         _pois.value = StationManager.stations
+        RouteManager.vm = this
     }
 
-    fun onPoiClicked(poi: Poi){
-
+    fun startRoute(poi: Poi){
+        arrived = false
+        _hasRoute.value = true
+        _isTrackingRoute.value = true
+        job = viewModelScope.launch{
+            while (true){
+                drawRoute(poi)
+                mapCenter.value = GeoPoint(locationProvider.lastKnownLocation)
+                if(LocationManager.calculateDistance(poi)* 1000 < 80){
+                    if(!arrived){
+                        arrived = true
+                        onPoiClicked(poi)
+                    }
+                    stopRoute()
+                }
+                delay(1000)
+            }
+        }
     }
 
-    fun startRoute(){
+    private fun drawRoute(poi: Poi){
         val selectedRoute = arrayListOf<GeoPoint>()
         selectedRoute.add(GeoPoint(locationProvider.lastKnownLocation.latitude, locationProvider.lastKnownLocation.longitude))
-        selectedRoute.add(GeoPoint(37.4073059, -122.0782745))
+        selectedRoute.add(GeoPoint(poi.location.latitude, poi.location.longitude))
         _route.value = selectedRoute
-        _isTrackingRoute.value = true
-        _hasRoute.value = true
     }
 
-    fun stopRoute(){
+    private fun stopRoute(){
         _hasRoute.value = false
         _route.value = listOf()
+        job?.cancel()
     }
 
     internal class LocationProvider(
@@ -89,7 +113,10 @@ class MapViewModel @Inject constructor (
                     .onEach {
                         myLocationConsumer?.onLocationChanged(it, this@LocationProvider)
                     }
-                    .collect { location -> lastKnownLocation = location }
+                    .collect { location ->
+                        lastKnownLocation = location
+                        LocationManager.lastLocation = location
+                    }
             }
             return true
         }

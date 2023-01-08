@@ -1,4 +1,4 @@
-package com.example.nsplanner.ui.navigation
+package com.example.nsplanner.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -31,7 +31,7 @@ fun MenuBar(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ){
-                Text("NS Planner")
+                Text(stringResource(id = R.string.app_name))
             }
         },
         modifier = modifier,

@@ -1,9 +1,7 @@
 package com.example.nsplanner.ui.screens
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
 import androidx.compose.material.Button
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -13,9 +11,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.nsplanner.R
 import com.example.nsplanner.di.MapViewModelFactory
+import com.example.nsplanner.domain.entities.Poi
+import com.example.nsplanner.domain.managers.RouteManager
 import com.example.nsplanner.ui.components.OSMMap
 import com.example.nsplanner.ui.viewmodels.MapViewModel
 
@@ -24,7 +27,8 @@ fun MapScreen(
     viewModel: MapViewModel = viewModel(
         factory = MapViewModelFactory(LocalContext.current)
     ),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onPoiClicked: (Poi) -> Unit
 ){
     val locationProvider = remember { viewModel.locationProvider }
 
@@ -35,6 +39,8 @@ fun MapScreen(
     val isFollowLocationEnabled by viewModel.followLocation.collectAsState()
     val pois by viewModel.pois.collectAsState()
 
+    viewModel.onPoiClicked = onPoiClicked
+
     Surface(
         modifier = modifier.fillMaxSize()
     ) {
@@ -42,40 +48,22 @@ fun MapScreen(
             initialMapCenter = viewModel.initialMapCenter,
             locationProvider = locationProvider,
             onMapCenterChanged = { center -> viewModel.mapCenter.value = center},
-            onPOIClicked = { poi -> viewModel.onPoiClicked(poi)},
+            onPOIClicked = { poi ->  onPoiClicked(poi)},
 
             isMyLocationEnabled = isMyLocationEnabled,
             isFollowLocationEnabled = isFollowLocationEnabled,
             route = route,
             pois = pois
         )
-        Column(
-            modifier = Modifier
-                .padding(
-                    top = 12.dp,
-                    bottom = 12.dp,
-                    start = 12.dp
-                )
-        ) {
-            Button(
-                onClick =
-                {
-                    viewModel.startRoute()
-                },
-                modifier = Modifier.width(150.dp),
-            ){
-                Text("Test Route")
-            }
-            if(routeActive){
-                Button(
-                    onClick =
-                    {
-                        viewModel.stopRoute()
-                    },
-                    modifier = Modifier.width(150.dp),
-                ) {
-                    Text("Stop Route")
-                }
+        if(routeActive){
+            Column(
+                modifier = Modifier
+                    .padding(top = 20.dp, start = 20.dp, end = 200.dp, bottom = 630.dp)
+                    .background(Color.White)
+                    .padding(10.dp)
+            ) {
+                Text(text = "${stringResource(R.string.distance)}: ${RouteManager.km} km")
+                Text(text = stringResource(id = R.string.time) + ": " + RouteManager.time)
             }
         }
     }

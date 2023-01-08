@@ -151,15 +151,17 @@ fun OSMMap(
             mapView.overlays.clear()
             mapView.overlays.add(poiOverlay)
             mapView.overlays.add(locationOverlay)
-            mapView.invalidate()
             return@LaunchedEffect
         }
 
         CoroutineScope(Dispatchers.IO).launch{
             val success = RouteManager.drawRoute(route)
             if(!success){
-
+                return@launch
             }
+            mapView.overlays.clear()
+            mapView.overlays.add(poiOverlay)
+            mapView.overlays.add(locationOverlay)
             mapView.overlays.add(RouteManager.currentRoute)
             mapView.invalidate()
         }// Ensures the map is updated on screen
