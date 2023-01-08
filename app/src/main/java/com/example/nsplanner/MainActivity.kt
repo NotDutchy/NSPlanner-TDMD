@@ -32,7 +32,7 @@ class MainActivity : ComponentActivity() {
         setBackgroundPermissions()
 
         setContent {
-            NsPlannerTheme {
+            NsPlannerTheme() {
                 Navigator(context = this)
             }
         }
