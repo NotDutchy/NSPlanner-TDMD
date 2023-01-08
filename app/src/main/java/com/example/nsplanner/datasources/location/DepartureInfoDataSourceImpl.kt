@@ -1,5 +1,6 @@
-package com.example.nsplanner.datasources
+package com.example.nsplanner.datasources.location
 
+import com.example.nsplanner.datasources.departure.DepartureInfoDataSource
 import com.example.nsplanner.datasources.mapper.ToDepartureList
 import com.example.nsplanner.datasources.network.DepartureInfoApiService
 import com.example.nsplanner.domain.entities.Departure
