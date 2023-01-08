@@ -9,7 +9,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -19,8 +18,6 @@ import com.example.nsplanner.R
 import com.example.nsplanner.domain.entities.Location
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.managers.LocationManager
-import com.example.nsplanner.domain.managers.RouteManager
-import java.math.RoundingMode
 import kotlin.math.roundToInt
 
 @Composable

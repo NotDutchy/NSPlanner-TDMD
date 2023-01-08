@@ -18,7 +18,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.nsplanner.R
-import com.example.nsplanner.ui.builders.NotificationBuilder
+import com.example.nsplanner.di.builders.NotificationBuilder
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.ui.components.DrawerBody
 import com.example.nsplanner.ui.components.DrawerHeader

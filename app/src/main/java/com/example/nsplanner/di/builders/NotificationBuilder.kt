@@ -1,4 +1,4 @@
-package com.example.nsplanner.ui.builders
+package com.example.nsplanner.di.builders
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

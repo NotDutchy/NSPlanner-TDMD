@@ -1,11 +1,6 @@
-package com.example.nsplanner.domain.managers
+package com.example.nsplanner.di.builders
 
-import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.ui.viewmodels.MapViewModel
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.osmdroid.bonuspack.routing.GraphHopperRoadManager
 import org.osmdroid.bonuspack.routing.Road
 import org.osmdroid.bonuspack.routing.RoadManager
@@ -13,7 +8,7 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.Polyline
 import java.util.ArrayList
 
-object RouteManager {
+object RouteBuilder {
     private val roadManager = GraphHopperRoadManager("8abe04d9-5833-4e35-b68d-dcca6040e494", false)
     var currentRoute = Polyline()
     lateinit var vm: MapViewModel

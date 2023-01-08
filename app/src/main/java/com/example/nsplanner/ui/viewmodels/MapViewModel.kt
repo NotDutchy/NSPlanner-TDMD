@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.managers.LocationManager
-import com.example.nsplanner.domain.managers.RouteManager
+import com.example.nsplanner.di.builders.RouteBuilder
 import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -63,12 +63,16 @@ class MapViewModel @Inject constructor (
 
     init{
         _pois.value = StationManager.stations
-        RouteManager.vm = this
+        RouteBuilder.vm = this
     }
 
     fun startRoute(poi: Poi){
+        if(_hasRoute.value){
+            job?.cancel()
+        }else{
+            _hasRoute.value = true
+        }
         arrived = false
-        _hasRoute.value = true
         _isTrackingRoute.value = true
         job = viewModelScope.launch{
             while (true){

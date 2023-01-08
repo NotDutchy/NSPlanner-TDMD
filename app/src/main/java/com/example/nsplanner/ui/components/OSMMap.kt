@@ -1,6 +1,5 @@
 package com.example.nsplanner.ui.components
 
-import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -10,7 +9,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.example.nsplanner.domain.entities.Poi
-import com.example.nsplanner.domain.managers.RouteManager
+import com.example.nsplanner.di.builders.RouteBuilder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -155,14 +154,14 @@ fun OSMMap(
         }
 
         CoroutineScope(Dispatchers.IO).launch{
-            val success = RouteManager.drawRoute(route)
+            val success = RouteBuilder.drawRoute(route)
             if(!success){
                 return@launch
             }
             mapView.overlays.clear()
             mapView.overlays.add(poiOverlay)
             mapView.overlays.add(locationOverlay)
-            mapView.overlays.add(RouteManager.currentRoute)
+            mapView.overlays.add(RouteBuilder.currentRoute)
             mapView.invalidate()
         }// Ensures the map is updated on screen
     }

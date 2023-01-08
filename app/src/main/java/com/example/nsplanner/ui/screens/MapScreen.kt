@@ -1,30 +1,24 @@
 package com.example.nsplanner.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.Button
 import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nsplanner.R
 //import com.example.nsplanner.di.MapViewModelFactory
 import com.example.nsplanner.domain.entities.Poi
-import com.example.nsplanner.domain.managers.RouteManager
+import com.example.nsplanner.di.builders.RouteBuilder
 import com.example.nsplanner.ui.components.OSMMap
 import com.example.nsplanner.ui.viewmodels.MapViewModel
-import dagger.hilt.android.lifecycle.HiltViewModel
 
 @Composable
 fun MapScreen(
@@ -64,8 +58,8 @@ fun MapScreen(
                     .background(MaterialTheme.colors.background)
                     .padding(10.dp)
             ) {
-                Text(text = "${stringResource(R.string.distance)}: ${RouteManager.km} km")
-                Text(text = stringResource(id = R.string.time) + ": " + RouteManager.time)
+                Text(text = "${stringResource(R.string.distance)}: ${RouteBuilder.km} km")
+                Text(text = stringResource(id = R.string.time) + ": " + RouteBuilder.time)
             }
         }
     }

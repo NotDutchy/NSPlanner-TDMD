@@ -2,7 +2,6 @@ package com.example.nsplanner.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.Button
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -13,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.nsplanner.R
 import com.example.nsplanner.domain.entities.Poi
-import com.example.nsplanner.domain.managers.RouteManager
+import com.example.nsplanner.di.builders.RouteBuilder
 
 @Composable
 fun ConfirmScreen(
@@ -40,7 +39,7 @@ fun ConfirmScreen(
                 Text(text = stringResource(id = R.string.more_info), color = Color.White)
             }
             Button(onClick = {
-                RouteManager.vm.startRoute(poi)
+                RouteBuilder.vm.startRoute(poi)
                 onConfirm() }
                 , modifier = modifier.width(120.dp)) {
                 Text(text = stringResource(id = R.string.confirm), color = Color.White)
