@@ -2,6 +2,7 @@ package com.example.nsplanner.datasources.repos
 
 import com.example.nsplanner.datasources.location.LocationDataSource
 import com.example.nsplanner.domain.entities.Location
+import com.example.nsplanner.domain.repositories.LocationRepository
 import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.Granularity
 import com.google.android.gms.location.LocationRequest
@@ -10,9 +11,9 @@ import kotlinx.coroutines.flow.Flow
 import android.location.Location as GPSLocation
 import kotlinx.coroutines.flow.map
 
-class FusedLocationRepo(
+class FusedLocationRepository(
     private val datasource: LocationDataSource
-): LocationRepo {
+): LocationRepository {
     override suspend fun getLastLocation() = datasource.getLastLocation().map { it.toDomain() }
 
     override suspend fun getCurrentLocation() = datasource.getCurrentLocation(

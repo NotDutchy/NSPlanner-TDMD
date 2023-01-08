@@ -1,12 +1,11 @@
 package com.example.nsplanner
 
-
-import android.annotation.TargetApi
 import android.app.AlertDialog
 import android.content.pm.PackageManager
 import android.os.Build
 import android.Manifest as Man
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
@@ -26,6 +25,7 @@ class MainActivity : ComponentActivity() {
         Configuration.getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this))
 
         val json = application.assets.open("stations.json").bufferedReader().use { it.readText() }
+        Log.d("", json)
         StationManager.init(json)
 
         setLocationPermissions()

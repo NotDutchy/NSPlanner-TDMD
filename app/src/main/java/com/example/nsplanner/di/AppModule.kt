@@ -7,8 +7,8 @@ import com.example.nsplanner.datasources.location.DepartureInfoDataSourceImpl
 import com.example.nsplanner.datasources.location.LocationDataSource
 import com.example.nsplanner.datasources.network.DepartureInfoApiService
 import com.example.nsplanner.datasources.repos.DepartureRepositoryImpl
-import com.example.nsplanner.datasources.repos.FusedLocationRepo
-import com.example.nsplanner.datasources.repos.LocationRepo
+import com.example.nsplanner.datasources.repos.FusedLocationRepository
+import com.example.nsplanner.domain.repositories.LocationRepository
 import com.example.nsplanner.domain.repositories.DepartureRepository
 import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
@@ -69,13 +69,13 @@ object AppModule {
     @Singleton
     fun provideLocationRepo(
         dataSource: LocationDataSource
-    ): LocationRepo =
-        FusedLocationRepo(dataSource)
+    ): LocationRepository =
+        FusedLocationRepository(dataSource)
 
     @Provides
     @Singleton
     fun provideTrackLocationUsecase(
-        repo: LocationRepo
+        repo: LocationRepository
     ): TrackLocationUsecase =
         TrackLocationUsecase(repo)
 }
