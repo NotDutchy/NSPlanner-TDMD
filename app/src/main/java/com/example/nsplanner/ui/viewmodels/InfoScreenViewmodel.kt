@@ -16,8 +16,8 @@ class InfoScreenViewmodel @Inject constructor(
     private val getAllDeparturesForStationUsecase: GetAllDeparturesForStationUsecase
 ) : ViewModel() {
 
-    private val _currentDepartureList = MutableLiveData<List<Departure>>()
-    val currentDepartureList: LiveData<List<Departure>> = _currentDepartureList
+    private var _currentDepartureList: List<Departure> = mutableListOf()
+    val currentDepartureList: List<Departure> = _currentDepartureList
 
     suspend fun getDeparturesForStation(station: String) {
         withContext(Dispatchers.IO) {
@@ -25,7 +25,7 @@ class InfoScreenViewmodel @Inject constructor(
 
             result.fold(
                 onSuccess = { departureList ->
-                    _currentDepartureList.postValue(departureList)
+                    _currentDepartureList = departureList
                 },
                 onFailure = { error ->
                     Log.e("InfoViewmodel", error.toString())

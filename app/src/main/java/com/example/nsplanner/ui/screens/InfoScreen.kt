@@ -2,8 +2,11 @@ package com.example.nsplanner.ui.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -17,10 +20,16 @@ fun InfoScreen(
     viewmodel: InfoScreenViewmodel = hiltViewModel(),
     modifier: Modifier = Modifier,
     poi: Poi
-){
-    Column(modifier = modifier
-        .padding(10.dp)
-    ) {
+) {
+
+    Column() {
         Text(text = poi.name, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        LazyColumn(modifier = modifier
+            .padding(10.dp)
+        ) {
+            items(items = viewmodel.currentDepartureList) { departure ->
+                
+            }
+        }
     }
 }
