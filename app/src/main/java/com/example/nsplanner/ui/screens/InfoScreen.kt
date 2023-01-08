@@ -8,10 +8,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.nsplanner.domain.entities.Poi
+import com.example.nsplanner.ui.viewmodels.InfoScreenViewmodel
 
 @Composable
 fun InfoScreen(
+    viewmodel: InfoScreenViewmodel = hiltViewModel(),
     modifier: Modifier = Modifier,
     poi: Poi
 ){
