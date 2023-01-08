@@ -24,7 +24,6 @@ import javax.inject.Inject
 @HiltViewModel
 class MapViewModel @Inject constructor (
     trackLocation: TrackLocationUsecase,
-    getAllDeparturesForStationUsecase: GetAllDeparturesForStationUsecase
 ): ViewModel() {
 
     private var _isTrackingRoute = MutableStateFlow(false)

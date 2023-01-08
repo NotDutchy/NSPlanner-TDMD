@@ -1,4 +1,4 @@
-package com.example.nsplanner
+package nl.avans.nsplanner
 
 import org.junit.Test
 

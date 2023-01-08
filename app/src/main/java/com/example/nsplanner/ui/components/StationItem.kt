@@ -39,7 +39,6 @@ fun StationItem(
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.Top
         ) {
-
             Column(
                 modifier = modifier
                     .fillMaxWidth()
