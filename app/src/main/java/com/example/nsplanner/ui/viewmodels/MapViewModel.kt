@@ -8,7 +8,9 @@ import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.managers.LocationManager
 import com.example.nsplanner.domain.managers.RouteManager
+import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -18,9 +20,12 @@ import org.osmdroid.api.IGeoPoint
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.mylocation.IMyLocationConsumer
 import org.osmdroid.views.overlay.mylocation.IMyLocationProvider
+import javax.inject.Inject
 
-class MapViewModel (
+@HiltViewModel
+class MapViewModel @Inject constructor (
     trackLocation: TrackLocationUsecase,
+    getAllDeparturesForStationUsecase: GetAllDeparturesForStationUsecase
 ): ViewModel() {
 
     private var _isTrackingRoute = MutableStateFlow(false)

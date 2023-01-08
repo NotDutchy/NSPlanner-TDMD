@@ -14,19 +14,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nsplanner.R
-import com.example.nsplanner.di.MapViewModelFactory
+//import com.example.nsplanner.di.MapViewModelFactory
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.managers.RouteManager
 import com.example.nsplanner.ui.components.OSMMap
 import com.example.nsplanner.ui.viewmodels.MapViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 
 @Composable
 fun MapScreen(
-    viewModel: MapViewModel = viewModel(
-        factory = MapViewModelFactory(LocalContext.current)
-    ),
+    viewModel: MapViewModel = hiltViewModel(),
     modifier: Modifier = Modifier,
     onPoiClicked: (Poi) -> Unit
 ){
