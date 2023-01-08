@@ -1,7 +1,7 @@
 package com.example.nsplanner.domain.entities
 
+import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
-import java.util.*
 
 @Parcelize
 data class Departure(
@@ -13,5 +13,5 @@ data class Departure(
     val routeStations: List<RouteStation>,
     val trainCategory: String,
     val departureStatus: String
-)
+) : Parcelable
 
