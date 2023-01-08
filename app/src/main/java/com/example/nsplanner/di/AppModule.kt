@@ -5,6 +5,7 @@ import com.example.nsplanner.datasources.DepartureInfoDataSourceImpl
 import com.example.nsplanner.datasources.network.DepartureInfoApiService
 import com.example.nsplanner.datasources.repos.DepartureRepositoryImpl
 import com.example.nsplanner.domain.repositories.DepartureRepository
+import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -34,4 +35,9 @@ object AppModule {
         departureInfoDatasource: DepartureInfoDataSource
     ): DepartureRepository =
         DepartureRepositoryImpl(departureInfoDatasource)
+
+    @Provides
+    @Singleton
+    fun provideGetAllDeparturesForStation(departureRepository: DepartureRepository): GetAllDeparturesForStationUsecase =
+        GetAllDeparturesForStationUsecase(departureRepository)
 }

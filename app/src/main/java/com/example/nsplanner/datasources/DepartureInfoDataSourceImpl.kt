@@ -3,8 +3,9 @@ package com.example.nsplanner.datasources
 import com.example.nsplanner.datasources.mapper.ToDepartureList
 import com.example.nsplanner.datasources.network.DepartureInfoApiService
 import com.example.nsplanner.domain.entities.Departure
+import javax.inject.Inject
 
-class DepartureInfoDataSourceImpl(
+class DepartureInfoDataSourceImpl @Inject constructor(
     private val departureInfoApiService: DepartureInfoApiService,
 ): DepartureInfoDataSource {
 
