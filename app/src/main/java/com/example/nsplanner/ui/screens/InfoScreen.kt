@@ -1,5 +1,6 @@
 package com.example.nsplanner.ui.screens
 
+import android.util.Log
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,15 +26,20 @@ fun InfoScreen(
 ) {
     LaunchedEffect(key1 = true) {
         viewmodel.getDeparturesForStation(poi.id)
+        Log.d("INFOSCREEN", viewmodel.currentDepartureList.toString())
     }
+
+    val currentDepartures = viewmodel.currentDepartureList.observeAsState()
 
     Column() {
         Text(text = poi.name, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        LazyColumn(modifier = modifier
-            .padding(10.dp)
-        ) {
-            items(items = viewmodel.currentDepartureList) { departure ->
-                DepartureItem(departure = departure)
+        currentDepartures.value?.let { departures ->
+            LazyColumn(
+                modifier = modifier.padding(10.dp)
+            ) {
+                items(items = departures) { departure ->
+                    DepartureItem(departure = departure)
+                }
             }
         }
     }
