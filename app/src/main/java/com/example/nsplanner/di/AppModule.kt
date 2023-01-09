@@ -107,4 +107,11 @@ object AppModule {
         dao: StationDao
     ): InfoScreenViewmodel =
         InfoScreenViewmodel(usecase, dao)
+
+    @Provides
+    @Singleton
+    fun provideMapViewModel(
+        usecase: TrackLocationUsecase,
+    ): MapViewModel =
+        MapViewModel(usecase)
 }

@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -50,7 +51,8 @@ fun MapScreen(
             isMyLocationEnabled = isMyLocationEnabled,
             isFollowLocationEnabled = isFollowLocationEnabled,
             route = route,
-            pois = pois
+            pois = pois,
+            modifier = modifier.testTag("MAP")
         )
         if(routeActive){
             Column(
