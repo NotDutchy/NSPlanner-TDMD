@@ -40,9 +40,9 @@
     <string name="favourites">Favorieten</string>
     <string name="desc_favourites">Laat alle favoriete stations zien</string>
 
-    <string name="make_fav">Save as favourite</string>
-    <string name="del_fav">Delete as favourite</string>
-
     <string name="title_run_in_background">App op de achtergrond</string>
     <string name="desc_run_in_background">Staat u toe dat deze app op de achtergrond draait?</string>
+
+    <string name="make_fav">Bewaar als favoriet</string>
+    <string name="del_fav">Verwijder als favoriet</string>
 </resources>
