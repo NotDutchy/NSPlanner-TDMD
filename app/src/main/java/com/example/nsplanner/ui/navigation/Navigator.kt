@@ -152,7 +152,7 @@ fun Navigator(
                 composable(route = AppNavigator.Favourites.name){
                     FavouriteScreen(onStationSelected = {
                         poi = it
-                        navController.navigate(AppNavigator.StationInfo.name)
+                        navController.navigate(AppNavigator.ConfirmRoute.name)
                     })
                 }
             }
