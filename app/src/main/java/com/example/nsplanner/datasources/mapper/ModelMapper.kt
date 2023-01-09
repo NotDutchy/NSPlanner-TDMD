@@ -1,13 +1,9 @@
 package com.example.nsplanner.datasources.mapper
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import com.example.nsplanner.datasources.model.DepartureResponseApiModel
 import com.example.nsplanner.datasources.model.RouteStationApiModel
 import com.example.nsplanner.datasources.model.StationEntity
 import com.example.nsplanner.domain.entities.*
-import com.example.nsplanner.domain.managers.LocationManager
-import java.time.LocalDateTime
 
 fun DepartureResponseApiModel.ToDepartureList(): List<Departure> {
     val list = mutableListOf<Departure>()

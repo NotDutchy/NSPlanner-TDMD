@@ -18,7 +18,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.nsplanner.R
-import com.example.nsplanner.ui.components.MenuItem
 
 @Composable
 fun DrawerHeader() {

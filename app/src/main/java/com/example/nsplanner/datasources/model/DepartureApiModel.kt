@@ -1,7 +1,6 @@
 package com.example.nsplanner.datasources.model
 
 import com.google.gson.annotations.SerializedName
-import java.util.Date
 
 data class DepartureResponseApiModel(
     val payload: DeparturePayloadApiModel

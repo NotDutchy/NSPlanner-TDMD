@@ -1,10 +1,8 @@
 package com.example.nsplanner.domain.managers
 
-import android.util.Log
 import com.example.nsplanner.domain.entities.Location
 import com.example.nsplanner.domain.entities.Poi
 import org.json.JSONObject
-import java.io.FileNotFoundException
 
 object StationManager {
 

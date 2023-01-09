@@ -31,7 +31,7 @@ fun InfoScreen(
 
     val currentDepartures = viewmodel.currentDepartureList.observeAsState()
 
-    Column() {
+    Column {
         Text(text = poi.name, fontSize = 20.sp, fontWeight = FontWeight.Bold)
         currentDepartures.value?.let { departures ->
             LazyColumn(
