@@ -55,7 +55,7 @@ fun MapScreen(
         if(routeActive){
             Column(
                 modifier = Modifier
-                    .padding(top = 20.dp, start = 20.dp, end = 200.dp, bottom = 430.dp)
+                    .padding(top = 20.dp, start = 20.dp, end = 200.dp, bottom = 630.dp)
                     .background(MaterialTheme.colors.background)
                     .padding(10.dp)
             ) {
