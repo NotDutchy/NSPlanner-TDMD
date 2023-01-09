@@ -2,6 +2,7 @@ package com.example.nsplanner.domain.managers
 
 import com.example.nsplanner.domain.entities.Location
 import com.example.nsplanner.domain.entities.Poi
+import com.example.nsplanner.domain.entities.Station
 import java.math.RoundingMode
 import java.text.DecimalFormat
 import kotlin.math.*
@@ -39,10 +40,7 @@ object LocationManager {
     }
 
     fun getClosestStations(stationsTest: ArrayList<Poi> = ArrayList()): ArrayList<Poi>{
-        data class Station(
-            val poi: Poi,
-            val distance: Double
-        )
+
 
         val stations = ArrayList<Station>()
         if(stationsTest.isEmpty()){

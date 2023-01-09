@@ -125,4 +125,15 @@ class EntitiesTest {
         assertEquals(routeStationTwo.name, "testNaEfesthme")
         assertEquals(routeStationTwo.code, "testC3RFYFTYDRTode")
     }
+
+    @Test
+    fun createStationTest() {
+        val station = Station(
+            poi = Poi("ZWD", "Test", Location(65.30, 39.40)),
+            distance = 30.0
+        )
+
+        assertEquals(station.poi, Poi("ZWD", "Test", Location(65.30, 39.40)))
+        assertEquals(station.distance, 30.0)
+    }
 }

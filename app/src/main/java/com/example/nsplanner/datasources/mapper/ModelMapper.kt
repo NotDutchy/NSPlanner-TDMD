@@ -4,8 +4,9 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import com.example.nsplanner.datasources.model.DepartureResponseApiModel
 import com.example.nsplanner.datasources.model.RouteStationApiModel
-import com.example.nsplanner.domain.entities.Departure
-import com.example.nsplanner.domain.entities.RouteStation
+import com.example.nsplanner.datasources.model.StationEntity
+import com.example.nsplanner.domain.entities.*
+import com.example.nsplanner.domain.managers.LocationManager
 import java.time.LocalDateTime
 
 fun DepartureResponseApiModel.ToDepartureList(): List<Departure> {
@@ -27,7 +28,6 @@ fun DepartureResponseApiModel.ToDepartureList(): List<Departure> {
                 departureStatus = dept.departureStatus
             )
         )
-
     }
     return list.toList()
 }
@@ -44,5 +44,12 @@ fun RouteStationApiModel.toRouteStation(): RouteStation {
     return RouteStation(
         name = this.name,
         code = this.code
+    )
+}
+
+fun StationEntity.toStation(): Station {
+    return Station(
+        poi = Poi(this.id, this.name, Location(this.lat, this.long)),
+        distance =
     )
 }
