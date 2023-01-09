@@ -1,7 +1,10 @@
 package com.example.nsplanner.di
 
 import android.content.Context
+import androidx.room.Room
 import com.example.nsplanner.R
+import com.example.nsplanner.datasources.database.AppDatabase
+import com.example.nsplanner.datasources.database.StationDao
 import com.example.nsplanner.datasources.departure.DepartureInfoDataSource
 import com.example.nsplanner.datasources.location.DepartureInfoDataSourceImpl
 import com.example.nsplanner.datasources.location.LocationDataSource
@@ -24,6 +27,17 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule {
+
+    @Provides
+    @Singleton
+    fun provideDatabase(@ApplicationContext context: Context): AppDatabase = Room
+            .databaseBuilder(context, AppDatabase::class.java, "station-database")
+            .fallbackToDestructiveMigration()
+            .build()
+
+    @Provides
+    @Singleton
+    fun provideDao(db: AppDatabase): StationDao = db.stationDao()
 
     @Provides
     @Singleton

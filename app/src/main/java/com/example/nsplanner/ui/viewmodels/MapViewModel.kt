@@ -3,6 +3,7 @@ package com.example.nsplanner.ui.viewmodels
 import android.location.Location as GPSLocation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.nsplanner.datasources.database.StationDao
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.managers.LocationManager

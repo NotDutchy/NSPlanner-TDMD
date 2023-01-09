@@ -33,10 +33,9 @@ object StationManager {
                     }
                 }
             }
-        }catch (ex: Exception){
+        } catch (ex: Exception){
             return false
         }
-
 
         stations.sortBy { it.name }
         return true
