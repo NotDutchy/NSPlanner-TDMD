@@ -47,9 +47,8 @@ fun RouteStationApiModel.toRouteStation(): RouteStation {
     )
 }
 
-fun StationEntity.toStation(): Station {
-    return Station(
-        poi = Poi(this.id, this.name, Location(this.lat, this.long)),
-        distance =
+fun Station.ToStationEntity(): StationEntity {
+    return StationEntity(
+        id = this.poi.id
     )
 }
