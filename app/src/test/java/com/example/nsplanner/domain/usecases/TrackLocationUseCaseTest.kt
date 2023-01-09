@@ -32,6 +32,7 @@ class TrackLocationUseCaseTest {
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun testTrackLocation() = runTest {
+        // Assign
         val locationResults = listOf(
             Result.success(mockLocation),
             Result.success(mockLocation),
@@ -43,6 +44,7 @@ class TrackLocationUseCaseTest {
         val expected = locationResults.map { it.getOrNull() }.filterNotNull().toList()
         val results = useCase().toList()
 
+        // Assert
         expected shouldBe results
     }
 }

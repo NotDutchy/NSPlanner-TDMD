@@ -1,3 +1,4 @@
+
 package com.example.nsplanner.datasources.departure.mapper
 
 import com.example.nsplanner.datasources.model.DepartureResponseApiModel
