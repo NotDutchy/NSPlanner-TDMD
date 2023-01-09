@@ -18,6 +18,8 @@ import com.example.nsplanner.domain.repositories.DepartureRepository
 import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
 import com.example.nsplanner.ui.navigation.Navigator
+import com.example.nsplanner.ui.viewmodels.InfoScreenViewmodel
+import com.example.nsplanner.ui.viewmodels.MapViewModel
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -98,4 +100,11 @@ object AppModule {
     ): TrackLocationUsecase =
         TrackLocationUsecase(repo)
 
+    @Provides
+    @Singleton
+    fun provideInfoViewmodel(
+        usecase: GetAllDeparturesForStationUsecase,
+        dao: StationDao
+    ): InfoScreenViewmodel =
+        InfoScreenViewmodel(usecase, dao)
 }

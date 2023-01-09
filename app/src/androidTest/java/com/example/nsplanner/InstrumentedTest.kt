@@ -1,24 +1,40 @@
 package com.example.nsplanner
 
+import androidx.compose.material.Text
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.test.espresso.internal.inject.InstrumentationContext
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.example.nsplanner.domain.entities.Location
+import com.example.nsplanner.domain.entities.Poi
+import com.example.nsplanner.domain.entities.Station
+import com.example.nsplanner.ui.navigation.Navigator
+import com.example.nsplanner.ui.screens.InfoScreen
+import com.example.nsplanner.ui.theme.NsPlannerTheme
+import com.example.nsplanner.ui.viewmodels.InfoScreenViewmodel
+import com.example.nsplanner.ui.viewmodels.MapViewModel
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import javax.inject.Inject
 
-@RunWith(AndroidJUnit4::class)
+
 @HiltAndroidTest
 class InstrumentedTest {
-
+    private val context = InstrumentationRegistry.getInstrumentation().targetContext
     @get:Rule(order = 1)
     val hiltRule = HiltAndroidRule(this)
 
     @get:Rule(order = 2)
-    val testRule = createAndroidComposeRule(MainActivity::class.java)
+    val testRule = createComposeRule()
+
+    @Inject lateinit var infoScreenViewModel: InfoScreenViewmodel
 
     @Before
     fun setup(){
@@ -26,10 +42,20 @@ class InstrumentedTest {
     }
 
     @Test
+    fun MyTest() {
+        testRule.setContent {
+            NsPlannerTheme() {
+                InfoScreen(infoScreenViewModel, poi = Poi("Test", "test", Location(54.8, 29.8)))
+            }
+        }
+        testRule.onNodeWithTag("Test").assertIsDisplayed()
+    }
+
+/*    @Test
     fun happyInstrumentation(){
         testRule.onNodeWithTag("MENU").performClick()
         testRule.onNodeWithText(testRule.activity.getString(R.string.all_stations)).performClick()
         testRule.onNodeWithText("Rotterdam Centraal").performClick()
         testRule.onNodeWithText(testRule.activity.getString(R.string.confirm_route)).performClick()
-    }
+    }*/
 }

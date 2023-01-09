@@ -12,6 +12,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role.Companion.Button
 import androidx.compose.ui.text.font.FontWeight
@@ -54,7 +55,7 @@ fun InfoScreen(
                 poi.favourite = true
                 viewmodel.favouriteStation(poi)
             }
-        }, modifier = modifier.width(220.dp)){
+        }, modifier = modifier.width(220.dp).testTag("Test")){
             if(favourite){
                 Text(text = stringResource(id = R.string.del_fav))
             }else{
