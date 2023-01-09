@@ -1,6 +1,8 @@
 package com.example.nsplanner.di
 
 import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.room.Room
 import com.example.nsplanner.R
 import com.example.nsplanner.datasources.database.AppDatabase
@@ -15,6 +17,7 @@ import com.example.nsplanner.domain.repositories.LocationRepository
 import com.example.nsplanner.domain.repositories.DepartureRepository
 import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
 import com.example.nsplanner.domain.usecases.TrackLocationUsecase
+import com.example.nsplanner.ui.navigation.Navigator
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -24,6 +27,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
 
+/* This is a Dagger Hilt module. It is a class that provides dependencies for injection. */
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule {
@@ -93,4 +97,5 @@ object AppModule {
         repo: LocationRepository
     ): TrackLocationUsecase =
         TrackLocationUsecase(repo)
+
 }

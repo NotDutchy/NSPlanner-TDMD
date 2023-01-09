@@ -8,6 +8,15 @@ class DepartureRepositoryImpl(
     private val datasource: DepartureInfoDataSource
 ) : DepartureRepository {
 
+    /**
+     * > The function `getAllStationDepartures` takes a `station` as a parameter and returns a
+     * `Result<List<Departure>>`
+     *
+     * The function is `suspend` which means it can be called from a coroutine
+     *
+     * @param station The station you want to get departures for.
+     * @return Result<List<Departure>>
+     */
     override suspend fun getAllStationDepartures(station: String): Result<List<Departure>> {
         return runCatching {
             datasource.getDepartureInfoForStation(station)

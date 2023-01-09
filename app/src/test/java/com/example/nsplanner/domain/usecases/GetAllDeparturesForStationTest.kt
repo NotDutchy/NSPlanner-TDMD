@@ -2,13 +2,12 @@ package com.example.nsplanner.domain.usecases
 
 import com.example.nsplanner.domain.entities.Departure
 import com.example.nsplanner.domain.repositories.DepartureRepository
-import com.example.nsplanner.domain.usecases.GetAllDeparturesForStationUsecase
-import io.kotest.assertions.any
 import io.kotest.matchers.shouldBe
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
 import io.mockk.mockk
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.jupiter.api.BeforeEach
 
@@ -25,13 +24,14 @@ class GetAllDeparturesForStationTest {
         clearAllMocks()
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun testGetAllDepartures() {
         coEvery {
             mockRepository.getAllStationDepartures(any())
         }.returns(Result.success(departureList))
 
-        val result = runBlocking { useCase("ZWD") }
+        val result = runTest { useCase("ZWD") }
 
         result shouldBe Result.success(departureList)
     }
