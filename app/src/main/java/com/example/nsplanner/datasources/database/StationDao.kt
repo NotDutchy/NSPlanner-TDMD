@@ -1,6 +1,7 @@
 package com.example.nsplanner.datasources.database
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import com.example.nsplanner.datasources.model.StationEntity
@@ -12,4 +13,7 @@ interface StationDao {
 
     @Insert
     fun insert(station: StationEntity)
+
+    @Delete
+    fun delete(station: StationEntity)
 }
