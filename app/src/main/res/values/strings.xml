@@ -42,6 +42,9 @@
     <string name="favourites">Favourites</string>
     <string name="desc_favourites">Will show you all favourite stations</string>
 
+    <string name="title_run_in_background">Running in the background</string>
+    <string name="desc_run_in_background">Do you allow this app to un in the background?</string>
+
     <string name="make_fav">Bewaar als favoriet</string>
     <string name="del_fav">Verwijder als favoriet</string>
 </resources>
