@@ -5,7 +5,6 @@ import androidx.room.Dao
 import com.example.nsplanner.domain.entities.Location
 import com.example.nsplanner.domain.entities.Poi
 import org.json.JSONObject
-import java.io.FileNotFoundException
 
 object StationManager {
 
