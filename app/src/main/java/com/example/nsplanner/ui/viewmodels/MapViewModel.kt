@@ -78,7 +78,7 @@ class MapViewModel @Inject constructor (
             while (true){
                 drawRoute(poi)
                 mapCenter.value = GeoPoint(locationProvider.lastKnownLocation)
-                if(LocationManager.calculateDistance(poi)* 1000 < 80){
+                if(LocationManager.calculateDistance(poi)* 1000 < 200){
                     if(!arrived){
                         arrived = true
                         onPoiClicked(poi)

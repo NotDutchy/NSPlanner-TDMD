@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.example.nsplanner.R
 
@@ -38,14 +39,14 @@ fun MenuBar(
         navigationIcon = {
             IconButton(onClick = navigateUp) {
                 if(canNavigateBack) {
-                    IconButton(onClick = navigateUp) {
+                    IconButton(onClick = navigateUp, modifier = Modifier.testTag("BACK")) {
                         Icon(
                             imageVector = Icons.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back_button)
                         )
                     }
                 } else {
-                    IconButton(onClick = onNavigationIconClick) {
+                    IconButton(onClick = onNavigationIconClick, modifier = Modifier.testTag("MENU")) {
                         Icon(
                             imageVector = Icons.Filled.Menu,
                             contentDescription = stringResource(R.string.menu_button)

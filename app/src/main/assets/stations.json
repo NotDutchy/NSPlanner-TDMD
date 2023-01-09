@@ -1,17 +1,6 @@
 {
 "stations":[
  {
-  "Station": "AAAATest",
-  "Code": "FAKE",
-  "Lat": 52.0102486,
-  "Lon": 4.5460565,
-  "Straat": "Branderstraat",
-  "Huisnummer": "??",
-  "Postcode": "7011",
-  "Plaats": "Gaanderen",
-  "Land": "Netherlands"
- },
- {
   "Station": "London St. Pancras Int.",
   "Code": "STP",
   "Lat": 51.531437,

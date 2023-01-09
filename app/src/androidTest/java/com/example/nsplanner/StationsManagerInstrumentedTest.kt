@@ -12,13 +12,13 @@ class StationsManagerInstrumentedTest {
     fun initTest(){
         val application = ApplicationProvider.getApplicationContext<StationsloopApplication>()
 
-        val result1 = StationManager.init(application.assets.open("stations.json").bufferedReader().use{ it.readText() })
+        val result1 = StationManager.init(application.assets.open("stations.json").bufferedReader().use{ it.readText() }, emptyList())
         assertEquals(result1, true)
     }
 
     @Test
     fun initTestUnHappy(){
-        val result2 = StationManager.init("rururururu")
+        val result2 = StationManager.init("rururururu", emptyList())
         assertEquals(result2, false)
     }
 }
