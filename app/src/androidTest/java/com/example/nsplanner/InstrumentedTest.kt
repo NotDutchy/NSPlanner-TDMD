@@ -12,7 +12,9 @@ import com.example.nsplanner.domain.entities.Location
 import com.example.nsplanner.domain.entities.Poi
 import com.example.nsplanner.domain.entities.Station
 import com.example.nsplanner.ui.navigation.Navigator
+import com.example.nsplanner.ui.screens.ConfirmScreen
 import com.example.nsplanner.ui.screens.InfoScreen
+import com.example.nsplanner.ui.screens.MapScreen
 import com.example.nsplanner.ui.theme.NsPlannerTheme
 import com.example.nsplanner.ui.viewmodels.InfoScreenViewmodel
 import com.example.nsplanner.ui.viewmodels.MapViewModel
@@ -28,6 +30,8 @@ import javax.inject.Inject
 @HiltAndroidTest
 class InstrumentedTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
+    private val poi = Poi("Test", "test", Location(54.8, 29.8))
+
     @get:Rule(order = 1)
     val hiltRule = HiltAndroidRule(this)
 
@@ -45,11 +49,18 @@ class InstrumentedTest {
     fun testInfoScreen() {
         testRule.setContent {
             NsPlannerTheme() {
-                InfoScreen(infoScreenViewModel, poi = Poi("Test", "test", Location(54.8, 29.8)))
+                InfoScreen(infoScreenViewModel, poi = poi)
             }
         }
-        testRule.onNodeWithTag("Test").assertIsDisplayed()
+        testRule.onNodeWithTag("FAVOR").assertIsDisplayed()
+        testRule.onNodeWithTag("FAVOR").performClick()
+        testRule.onNodeWithText("test").assertIsDisplayed()
     }
+
+    @Test
+    fun test
+
+
 
 /*    @Test
     fun happyInstrumentation(){

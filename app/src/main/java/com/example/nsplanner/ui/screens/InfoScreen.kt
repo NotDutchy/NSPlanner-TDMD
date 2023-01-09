@@ -55,7 +55,7 @@ fun InfoScreen(
                 poi.favourite = true
                 viewmodel.favouriteStation(poi)
             }
-        }, modifier = modifier.width(220.dp).testTag("Test")){
+        }, modifier = modifier.width(220.dp).testTag("FAVOR")){
             if(favourite){
                 Text(text = stringResource(id = R.string.del_fav))
             }else{
