@@ -42,7 +42,7 @@ class InstrumentedTest {
     }
 
     @Test
-    fun MyTest() {
+    fun testInfoScreen() {
         testRule.setContent {
             NsPlannerTheme() {
                 InfoScreen(infoScreenViewModel, poi = Poi("Test", "test", Location(54.8, 29.8)))
