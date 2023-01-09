@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -21,6 +22,7 @@ import com.example.nsplanner.domain.entities.RouteStation
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import com.example.nsplanner.R
 
 @Composable
 fun DepartureItem(
@@ -59,12 +61,12 @@ fun DepartureItem(
                 verticalArrangement = Arrangement.Top
             ) {
                 Text(
-                    text = "Track: ${departure.track}",
+                    text = "${stringResource(id = R.string.track)} ${departure.track}",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    Text(text = "Departure Time: ${LocalDateTime.parse(departure.departureTime.dropLast(5)).toString().replace("T", " ")}", fontSize = 16.sp)
+                    Text(text = "${stringResource(id = R.string.departure)} ${LocalDateTime.parse(departure.departureTime.dropLast(5)).toString().replace("T", " ")}", fontSize = 16.sp)
                 }
             }
         }

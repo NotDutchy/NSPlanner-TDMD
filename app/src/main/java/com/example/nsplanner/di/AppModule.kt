@@ -32,6 +32,7 @@ object AppModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase = Room
             .databaseBuilder(context, AppDatabase::class.java, "station-database")
+            .allowMainThreadQueries()
             .fallbackToDestructiveMigration()
             .build()
 

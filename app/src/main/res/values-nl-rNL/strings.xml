@@ -33,4 +33,13 @@
     <string name="location_perms">Staat u toe dat deze app uw locatie op de achtergrond gebruikt?</string>
     <string name="allow">Toestaan</string>
     <string name="deny">Afwijzen</string>
+
+    <string name="departure">Vertrektijd</string>
+    <string name="track">Spoor</string>
+
+    <string name="favourites">Favorieten</string>
+    <string name="desc_favourites">Laat alle favoriete stations zien</string>
+
+    <string name="make_fav">Save as favourite</string>
+    <string name="del_fav">Delete as favourite</string>
 </resources>

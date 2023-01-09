@@ -1,4 +1,4 @@
-package com.example.nsplanner.datasources.mapper
+package com.example.nsplanner.datasources.departure.mapper
 
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -47,8 +47,18 @@ fun RouteStationApiModel.toRouteStation(): RouteStation {
     )
 }
 
-fun Station.ToStationEntity(): StationEntity {
+fun Poi.ToStationEntity(): StationEntity {
     return StationEntity(
-        id = this.poi.id
+        id = this.id
     )
+}
+
+fun List<StationEntity>.toStringList(): List<String> {
+    val stringList = mutableListOf<String>()
+
+    this.forEach { stationEntity ->
+        stringList.add(stationEntity.id)
+    }
+
+    return stringList
 }

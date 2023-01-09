@@ -11,14 +11,20 @@ import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
+import androidx.room.Dao
+import com.example.nsplanner.datasources.database.StationDao
+import com.example.nsplanner.datasources.departure.mapper.toStringList
 import com.example.nsplanner.domain.managers.StationManager
 import com.example.nsplanner.ui.navigation.Navigator
 import com.example.nsplanner.ui.theme.NsPlannerTheme
 import dagger.hilt.android.AndroidEntryPoint
 import org.osmdroid.config.Configuration
+import javax.inject.Inject
 
 @AndroidEntryPoint
+
 class MainActivity : ComponentActivity() {
+    @Inject lateinit var dao: StationDao
     @RequiresApi(Build.VERSION_CODES.Q)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,7 +32,8 @@ class MainActivity : ComponentActivity() {
 
         val json = application.assets.open("stations.json").bufferedReader().use { it.readText() }
         Log.d("", json)
-        StationManager.init(json)
+
+        StationManager.init(json, dao.getAll().toStringList())
 
         setLocationPermissions()
         setBackgroundPermissions()

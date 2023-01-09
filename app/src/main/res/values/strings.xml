@@ -4,7 +4,7 @@
     <string name="station_choice">Choose Station</string>
     <string name="confirm_route">Confirm Route</string>
     <string name="station_info">Station Info</string>
-    <string name="api_baseurl">https://gateway.apiportal.ns.nl/reisinformatie-api/api/v2/</string>
+    <string name="api_baseurl" translatable="false">https://gateway.apiportal.ns.nl/reisinformatie-api/api/v2/</string>
 
     //Top Bar
     <string name="back_button">Back</string>
@@ -34,4 +34,14 @@
     <string name="location_perms">Do you allow this app to use your location on the background?</string>
     <string name="allow">Allow</string>
     <string name="deny">Deny</string>
+
+    //DepartureItemsn
+    <string name="departure">Departure Time</string>
+    <string name="track">Track</string>
+
+    <string name="favourites">Favourites</string>
+    <string name="desc_favourites">Will show you all favourite stations</string>
+
+    <string name="make_fav">Bewaar als favoriet</string>
+    <string name="del_fav">Verwijder als favoriet</string>
 </resources>

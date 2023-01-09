@@ -36,7 +36,8 @@ enum class AppNavigator(@StringRes val title: Int){
     StationChoice(title = R.string.station_choice),
     AllStation(title = R.string.all_stations),
     ConfirmRoute(title = R.string.confirm_route),
-    StationInfo(title = R.string.station_info)
+    StationInfo(title = R.string.station_info),
+    Favourites(title = R.string.favourites)
 }
 
 @SuppressLint("PermissionLaunchedDuringComposition")
@@ -96,11 +97,18 @@ fun Navigator(
                         contentDescription = stringResource(id = R.string.desc_all_stations),
                         vectorIcon = Icons.Default.DateRange
                     ),
+                    MenuItem(
+                        id = "favourites",
+                        title = stringResource(id = R.string.favourites),
+                        contentDescription = stringResource(id = R.string.desc_favourites),
+                        vectorIcon = Icons.Default.Star
+                    )
                 ), onItemClick = {
 
                     when(it.id){
                         "stations" -> navController.navigate(AppNavigator.AllStation.name)
                         "go" -> navController.navigate(AppNavigator.StationChoice.name)
+                        "favourites" -> navController.navigate(AppNavigator.Favourites.name)
                     }
                     scope.launch { scaffoldState.drawerState.close() }
                 })
@@ -138,6 +146,12 @@ fun Navigator(
                 }
                 composable(route = AppNavigator.StationInfo.name){
                     InfoScreen(poi = poi!!)
+                }
+                composable(route = AppNavigator.Favourites.name){
+                    FavouriteScreen(onStationSelected = {
+                        poi = it
+                        navController.navigate(AppNavigator.StationInfo.name)
+                    })
                 }
             }
         }
